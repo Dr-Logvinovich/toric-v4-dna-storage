@@ -1,5 +1,6 @@
 # Self-Clocking Klein $V_4$ Toric DNA Storage (`v3.4.0`)
 
+[![CI Clean-Room Verification](https://github.com/Dr-Logvinovich/toric-v4-dna-storage/actions/workflows/verify.yml/badge.svg)](https://github.com/Dr-Logvinovich/toric-v4-dna-storage/actions/workflows/verify.yml)
 [![Version](https://img.shields.io/badge/version-3.4.0%20Mirror%20Duplex-005a32.svg)](toric_dna_codec_benchmark.py)
 [![Zero-RNG](https://img.shields.io/badge/Zero--RNG-100%25%20Deterministic-1b9e77.svg)](results_codec/toric_codec_verification_receipt.json)
 [![Algebraic Proofs](https://img.shields.io/badge/formal%20proofs-24%2F24%20PASS-2b8cbe.svg)](results_codec/TORIC_CODEC_FULL_RUN_LOG.txt)
@@ -13,7 +14,7 @@
 - **Victor Logvinovich** — Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences (Mathematics), Kobrin, Belarus · ORCID: [0009-0007-2040-6955](https://orcid.org/0009-0007-2040-6955) · `lomakez@icloud.com`
 - **Jean-Claude Perez** — PhD in Mathematics and Computer Science, Retired IBM AI European Research Centre, Montpellier; Luc Montagnier Foundation · ORCID: [0000-0001-6446-2042](https://orcid.org/0000-0001-6446-2042) · `jeanclaudeperez2@gmail.com`
 
-**Preprint / Manuscript:** [`toric_codec.pdf`](toric_codec.pdf) (14 pages) · **LaTeX Source:** [`toric_codec.tex`](toric_codec.tex)
+**Preprint / Manuscript:** [`toric_codec.pdf`](toric_codec.pdf) · **LaTeX Source:** [`toric_codec.tex`](toric_codec.tex)
 
 ---
 
@@ -27,6 +28,21 @@ Standard DNA storage codes store bits across *both* properties, leaving half of 
 2. **The Hydrogen-Bond Channel ($\chi_{\mathrm{SW}}$) acts simultaneously as biological armor and a molecular flight recorder.** Without adding any extra DNA length, a deterministic Viterbi compiler uses this free channel to erase every CpG aging hotspot (`CpG = 0`), every APOBEC3 enzyme target (`TCW/WGA = 0`), and every homopolymer longer than 2 bases (`MaxRun ≤ 2`) on **both strands of the double helix at once**.
 3. **Reading both strands (Duplex DNA) doubles error correction for free.** Wobble transition mismatches (`G:T`, `A:C`) leave the data untouched (0 errors, 0 erasures), while single-strand transversions (`R:R`, `Y:Y`) immediately reveal their exact position as **located erasures**, doubling Golay `[23,12,7]` from 3 to 6 transversions per block (and `BCH[63,24,15]` from 7 to 14) at **zero extra synthesized DNA**.
 4. **Reference-Free Black-Box Recorder.** Because the compiler is 100% deterministic, decoding your file automatically reconstructs the exact original $t = 0$ DNA sequence $x_0$ without storing a reference copy—letting a single sequencing read recover both your file and the exact somatic mutation history (96-channel COSMIC spectrum, UV `CC>TT` doublets, Watson vs. Crick strand damage, and transcriptional TC-NER strand bias) with **0.00% error**.
+
+---
+
+## Direct Scientific Context: Advancing `DNA CODEC` (Kang et al., *Nat. Commun.*, 2026)
+
+This work directly builds upon and benchmarks against the mammalian *in vivo* CRISPR/`AAVS1` storage framework **DNA CODEC** (Kang, Zhou, Mohammed, Makris & Bleris, *Nature Communications* **17**, 11838, 2026 · [`BlerisLab/DNACODEC`](https://github.com/BlerisLab/DNACODEC)) at its exact **1,167-character** extended mammalian payload scale:
+
+| Architectural Dimension | `DNA CODEC` (*Nat. Commun.*, 2026) | **Toric $V_4$ Archive (`v3.4.0`)** |
+| :--- | :--- | :--- |
+| **Cell Populations & Clonal Drift** | 4 parallel clonal populations (`P1, P2, M1, M2` / `S1–S4`) | **1 single clonal population** (zero inter-clone drift) |
+| **Joint ECC + Obfuscation** | Explicitly cited as an open problem (masking vs. ECC coupling) | **Solved algebraically:** outer SHA-256 CTR coset OTP over linear ECC in $\chi_{\mathrm{RY}}$ (zero error propagation) |
+| **Transition Immunity (`C↔T`, `G↔A`)** | Exposed across all 4 clones | **100% immune** inside $\chi_{\mathrm{RY}}$ (0 bit flips up to 50% Ti) |
+| **Biological Hotspot Armor (Both Strands)** | Native `CpG O/E ≈ 1.07`, `95–146` APOBEC3/kb | **Exact `CpG = 0`, `APOBEC3 = 0`, `MaxRun ≤ 2`** on both Watson & Crick (Theorem C1d, unimprovable) |
+| **Duplex Readout Amplification** | Not exploited | **2× erasure doubling** ($2t+e \le d_{\min}-1$) + primer-free Crick auto-flip at **0 extra DNA** |
+| **Reference-Free Cellular Dosimetry** | Requires wild-type reference | **Embedded black-box recorder:** exact 96-ch COSMIC, `CC>TT`, Watson/Crick & TC-NER bias from $(x_t, K)$ alone |
 
 ---
 
@@ -150,7 +166,7 @@ All survival curves and archive half-lives ($\mu_{50}$, background human exome s
 
 1. **Transversion-Dominated Boundary (`Smoking_Lung`, $\mathrm{Ti}/\mathrm{Tv} = 0.56$):** While `Toric_V4_Golay23` beats 50/50-interleaved `Std2bit_Golay23` at equal ECC in both double-stranded (`1.05×`) and duplex (`1.15×`) modes, higher-rate $t=7$ `BCH[31,6,15]` overtakes iso-DNA `Toric_V4_BCH63_24` (`0.65×`) when transversions outnumber transitions. `Toric_V4` is optimal whenever mutagenesis is transition-enriched ($\mathrm{Ti}/\mathrm{Tv} \gtrsim 1.0$).
 2. **Indels and Structural Rearrangements:** Golay and BCH codes correct point substitutions, not insertions or deletions. Although `MaxRun ≤ 2` physically suppresses polymerase-slippage indels, wet-lab deployments using indel-prone synthesis or long-read sequencing should pair `Toric_V4` with periodic synchronization watermarks or an outer erasure layer.
-3. **Cryptographic Key Custody:** SHA-256 CTR coset whitening eliminates 4-clone clonal drift and ensures zero error propagation, substituting standard off-line 256-bit symmetric key custody for off-line masking-cell populations.
+3. **Cryptographic Key Custody:** SHA-256 CTR coset whitening eliminates 4-clone clonal drift and ensures zero error propagation, substituting standard off-line 256-bit symmetric key custody for the off-line masking-cell populations used in `DNA CODEC`.
 4. **Computational vs. Wet-Lab Scope:** All survival curves and half-lives are exact, Zero-RNG analytical evaluations over live empirical 192-channel NCI GDC TCGA mutation tensors. Direct *in vivo* CRISPR integration into human `AAVS1` loci, longitudinal passaging, and duplex sequencing under controlled UV, ROS, or base-editor stress remain essential next-stage experimental validations.
 
 ---
@@ -159,10 +175,11 @@ All survival curves and archive half-lives ($\mu_{50}$, background human exome s
 
 ```text
 toric-v4-dna-storage/
+├── .github/workflows/verify.yml        # Automated GitHub Actions CI verification (24/24 proofs + figures)
 ├── toric_dna_codec_benchmark.py        # Main v3.4.0 Mirror Duplex Zero-RNG engine (24/24 proofs, Tracks C0–C6)
 ├── hiv_torus_engine.py                 # Verified Klein V_4 & degree-6 finite-dose operator core
 ├── onco_torus_probe.py                 # Verified 60-gene RefSeq & 16-cohort NCI GDC TCGA client
-├── toric_codec.pdf                     # Full 14-page manuscript PDF (v3.4.0)
+├── toric_codec.pdf                     # Full manuscript PDF (v3.4.0)
 ├── toric_codec.tex                     # Publication LaTeX source (Overleaf-ready)
 ├── results_codec/
 │   ├── TORIC_CODEC_FULL_RUN_LOG.txt    # Complete verbatim clean-room execution log (55.0 s)
@@ -189,7 +206,7 @@ pip install numpy matplotlib
 python3 toric_dna_codec_benchmark.py
 ```
 
-- **Cached run** (using included `data_onco/cache/`): completes all `24/24` formal proofs, 6 TCGA regimes, both modalities, duplex analysis, and both 300-DPI figures in **~55 seconds**.
+- **Cached run** (using included `data_onco/cache/`): completes all `24/24` formal proofs, 6 TCGA regimes, both modalities, duplex analysis, and both 300-DPI figures in **~55 seconds** (automatically verified in GitHub Actions CI on every commit).
 - **From-scratch clean-room run:** delete `data_onco/cache/` and re-run `python3 toric_dna_codec_benchmark.py` to bootstrap all **60 human RefSeq CDS genes** (NCBI E-utilities) and **20,400 hg38-verified SNVs** across **16 live NCI GDC TCGA cohorts** (GDC + Ensembl REST API) automatically.
 - **Custom UTF-8 payload test:**
   ```bash

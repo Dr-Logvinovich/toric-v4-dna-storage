@@ -1,0 +1,71 @@
+name: Clean-Room Zero-RNG Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-toric-v4:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install scientific dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy matplotlib
+
+      - name: Run full v3.4.0 Mirror Duplex benchmark (24/24 proofs, Tracks C0–C6)
+        run: python3 toric_dna_codec_benchmark.py
+
+      - name: Audit deterministic results, receipt & 300-DPI figures
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+
+          rec = json.loads(Path("results_codec/toric_codec_verification_receipt.json").read_text(encoding="utf-8"))
+          res = json.loads(Path("results_codec/toric_codec_v3_4_0_results.json").read_text(encoding="utf-8"))
+
+          assert rec["zero_rng"] is True
+          assert rec["self_test"] == "24/24 PASS"
+          assert rec["n_tcga_cohorts"] == 16
+          assert rec["n_tcga_snvs"] == 20400
+          assert rec["n_human_genes"] == 60
+
+          c0 = res["track_c0_proofs"]
+          assert c0["causal_rll3_scc_states"] == 47
+          assert c0["causal_rll6_scc_states"] == 32
+          assert c0["causal_rll7_scc_states"] == 0
+          assert c0["lookahead_c1d_scc_states"] == 15
+          assert c0["c1d_self_dual_watson_crick"] is True
+          assert c0["c1d_maxrun1_impossible_proved"] is True
+          assert c0["golay23_duplex_2t_plus_e_le_6_verified"] is True
+          assert c0["duplex_trinomial_vs_bruteforce_err"] == 0.0
+
+          assert all(r["crc32_ok"] and r["lossless_data"] and r["exact_x0_recovered"] for r in res["track_c5_cosmic_dosimeter"])
+          assert all(r["lossless_data_and_x0"] for r in res["track_c6_duplex_mirror"]["live_duplex_cases"])
+
+          for fn in (
+              "results_codec/fig_C1_toric_codec_v3_4_0_pareto_dosimeter.png",
+              "results_codec/fig_C2_toric_codec_v3_4_0_duplex_mirror.png",
+              "results_codec/TORIC_CODEC_FULL_RUN_LOG.txt",
+              "results_codec/TORIC_CODEC_v3_4_0_REPORT.md",
+          ):
+              p = Path(fn)
+              assert p.exists() and p.stat().st_size > 1000, f"Missing or empty artifact: {fn}"
+
+          print("CI AUDIT PASSED: 24/24 formal proofs, 16 TCGA cohorts (20,400 SNVs), 60 RefSeq genes, Duplex & Figures verified!")
+          EOF

@@ -1,0 +1,57 @@
+>Feature ref|NM_005359.6|
+1	8772	gene
+			gene	SMAD4
+			gene_syn	DPC4
+			gene_syn	JIP
+			gene_syn	MADH4
+			gene_syn	MYHRS
+			gene_desc	SMAD family member 4
+			db_xref	GeneID:4089
+			db_xref	HGNC:HGNC:6770
+			db_xref	MIM:600993
+1	411	exon
+			inference	alignment:Splign:2.1.0
+412	787	exon
+			inference	alignment:Splign:2.1.0
+518	520	misc_feature
+			note	upstream in-frame stop codon
+539	2197	CDS
+			product	SMAD family member 4 isoform a
+			product	deleted in pancreatic carcinoma locus 4
+			product	mothers against decapentaplegic, Drosophila, homolog of, 4
+			product	MAD homolog 4
+			product	deletion target in pancreatic carcinoma 4
+			product	SMAD, mothers against DPP homolog 4
+			protein_id	ref|NP_005350.1|
+			note	isoform a is encoded by transcript variant 1
+			db_xref	CCDS:CCDS11950.1
+788	962	exon
+			inference	alignment:Splign:2.1.0
+963	992	exon
+			inference	alignment:Splign:2.1.0
+993	1205	exon
+			inference	alignment:Splign:2.1.0
+1206	1325	exon
+			inference	alignment:Splign:2.1.0
+1326	1442	exon
+			inference	alignment:Splign:2.1.0
+1443	1493	exon
+			inference	alignment:Splign:2.1.0
+1494	1677	exon
+			inference	alignment:Splign:2.1.0
+1678	1846	exon
+			inference	alignment:Splign:2.1.0
+1847	1985	exon
+			inference	alignment:Splign:2.1.0
+1986	8772	exon
+			inference	alignment:Splign:2.1.0
+3486	3491	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+3511	3511	polyA_site
+			note	major polyA site
+8750	8755	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+8772	8772	polyA_site
+

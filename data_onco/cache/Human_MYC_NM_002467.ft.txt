@@ -1,0 +1,51 @@
+>Feature ref|NM_002467.6|
+1	3721	gene
+			gene	MYC
+			gene_syn	bHLHe39
+			gene_syn	c-Myc
+			gene_syn	MRTL
+			gene_syn	MYCC
+			gene_desc	MYC proto-oncogene, bHLH transcription factor
+			db_xref	GeneID:4609
+			db_xref	HGNC:HGNC:7553
+			db_xref	MIM:190080
+1	393	exon
+			inference	alignment:Splign:2.1.0
+358	360	misc_feature
+			note	upstream in-frame stop codon
+364	1728	CDS
+			product	myc proto-oncogene protein isoform 1
+			product	avian myelocytomatosis viral oncogene homolog
+			product	myc proto-oncogene protein
+			product	myc-related translation/localization regulatory factor
+			product	proto-oncogene c-Myc
+			product	transcription factor p64
+			product	class E basic helix-loop-helix protein 39
+			product	v-myc avian myelocytomatosis viral oncogene homolog
+			product	v-myc myelocytomatosis viral oncogene homolog
+			protein_id	ref|NP_002458.2|
+			note	isoform 1 is encoded by transcript variant 1; non-AUG (CUG) translation initiation codon
+			db_xref	CCDS:CCDS6359.2
+394	1165	exon
+			inference	alignment:Splign:2.1.0
+1166	3721	exon
+			inference	alignment:Splign:2.1.0
+2164	2169	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+2180	2185	regulatory
+			note	hexamer: AATATA
+			regulatory_class	polyA_signal_sequence
+2192	2192	polyA_site
+			note	major polyA site
+2204	2204	polyA_site
+			note	major polyA site
+3398	3403	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+3418	3418	polyA_site
+3700	3705	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+3721	3721	polyA_site
+

@@ -1,0 +1,42 @@
+>Feature ref|NM_000194.3|
+1	1395	gene
+			gene	HPRT1
+			gene_syn	HGPRT
+			gene_syn	HPRT
+			gene_desc	hypoxanthine phosphoribosyltransferase 1
+			db_xref	GeneID:3251
+			db_xref	HGNC:HGNC:5157
+			db_xref	MIM:308000
+1	174	exon
+			inference	alignment:Splign:2.1.0
+148	804	CDS
+			product	hypoxanthine-guanine phosphoribosyltransferase
+			product	HGPRTase
+			product	hypoxanthine-guanine phosphoribosyltransferase 1
+			product	testicular tissue protein Li 89
+			product	hypoxanthine guanine phosphoribosyl transferase
+			EC_number	2.4.2.8
+			protein_id	ref|NP_000185.1|
+			db_xref	CCDS:CCDS14641.1
+175	281	exon
+			inference	alignment:Splign:2.1.0
+282	465	exon
+			inference	alignment:Splign:2.1.0
+466	531	exon
+			inference	alignment:Splign:2.1.0
+532	549	exon
+			inference	alignment:Splign:2.1.0
+550	632	exon
+			inference	alignment:Splign:2.1.0
+633	679	exon
+			inference	alignment:Splign:2.1.0
+680	756	exon
+			inference	alignment:Splign:2.1.0
+757	1395	exon
+			inference	alignment:Splign:2.1.0
+1375	1380	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+1395	1395	polyA_site
+			note	major polyA site
+

@@ -1,0 +1,54 @@
+>Feature ref|NM_000455.5|
+1	3293	gene
+			gene	STK11
+			gene_syn	hLKB1
+			gene_syn	LKB1
+			gene_syn	PJS
+			gene_desc	serine/threonine kinase 11
+			db_xref	GeneID:6794
+			db_xref	HGNC:HGNC:11389
+			db_xref	MIM:602216
+1	1426	exon
+			inference	alignment:Splign:2.1.0
+954	956	misc_feature
+			note	upstream in-frame stop codon
+1137	2438	CDS
+			product	serine/threonine-protein kinase STK11 isoform 1
+			product	serine/threonine-protein kinase 11
+			product	polarization-related protein LKB1
+			product	renal carcinoma antigen NY-REN-19
+			product	serine/threonine-protein kinase LKB1
+			product	liver kinase B1
+			product	serine/threonine-protein kinase STK11
+			EC_number	2.7.11.1
+			protein_id	ref|NP_000446.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS45896.1
+1427	1510	exon
+			inference	alignment:Splign:2.1.0
+1511	1600	exon
+			inference	alignment:Splign:2.1.0
+1601	1733	exon
+			inference	alignment:Splign:2.1.0
+1734	1870	exon
+			inference	alignment:Splign:2.1.0
+1871	1998	exon
+			inference	alignment:Splign:2.1.0
+1999	2056	exon
+			inference	alignment:Splign:2.1.0
+2057	2244	exon
+			inference	alignment:Splign:2.1.0
+2245	2454	exon
+			inference	alignment:Splign:2.1.0
+2455	3293	exon
+			inference	alignment:Splign:2.1.0
+2940	2945	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+2957	2957	polyA_site
+3272	3277	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+3293	3293	polyA_site
+			note	major polyA site
+

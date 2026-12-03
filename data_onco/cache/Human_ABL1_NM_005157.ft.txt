@@ -1,0 +1,69 @@
+>Feature ref|NM_005157.6|
+1	5578	gene
+			gene	ABL1
+			gene_syn	ABL
+			gene_syn	BCR-ABL
+			gene_syn	bcr/abl
+			gene_syn	c-ABL
+			gene_syn	c-ABL1
+			gene_syn	CHDSKM
+			gene_syn	JTK7
+			gene_syn	p150
+			gene_syn	v-abl
+			gene_desc	ABL proto-oncogene 1, non-receptor tyrosine kinase
+			db_xref	GeneID:25
+			db_xref	HGNC:HGNC:76
+			db_xref	MIM:189980
+1	272	exon
+			inference	alignment:Splign:2.1.0
+74	76	misc_feature
+			note	upstream in-frame stop codon
+194	3586	CDS
+			product	tyrosine-protein kinase ABL1 isoform a
+			product	c-abl oncogene 1, receptor tyrosine kinase
+			product	v-abl Abelson murine leukemia viral oncogene homolog 1
+			product	proto-oncogene tyrosine-protein kinase ABL1
+			product	BCR/ABL1 fusion
+			product	chimeric BCR::ABL1 protein
+			product	bcr/c-abl oncogene protein
+			product	proto-oncogene c-Abl
+			product	Abelson tyrosine-protein kinase 1
+			product	BCR/ABL e8a2 fusion
+			product	ABL protooncogene 1 nonreceptor tyrosine kinase
+			product	BCR/ABL1 e1a2 fusion protein
+			product	BCR-ABL1 p190
+			product	BCR::ABL1 fusion protein
+			product	BCR/ABL1 fusion protein e3a1
+			product	BCR/ABL variant-p210 fusion protein
+			product	H1681-BCR/ABL variant p210 fusion protein
+			product	BCR/ABL variant p190 fusion protein
+			EC_number	2.7.10.2
+			protein_id	ref|NP_005148.2|
+			note	isoform a is encoded by transcript variant a
+			db_xref	CCDS:CCDS35166.1
+273	446	exon
+			inference	alignment:Splign:2.1.0
+447	742	exon
+			inference	alignment:Splign:2.1.0
+743	1015	exon
+			inference	alignment:Splign:2.1.0
+1016	1100	exon
+			inference	alignment:Splign:2.1.0
+1101	1278	exon
+			inference	alignment:Splign:2.1.0
+1279	1463	exon
+			inference	alignment:Splign:2.1.0
+1464	1616	exon
+			inference	alignment:Splign:2.1.0
+1617	1706	exon
+			inference	alignment:Splign:2.1.0
+1707	1871	exon
+			inference	alignment:Splign:2.1.0
+1872	5578	exon
+			inference	alignment:Splign:2.1.0
+5555	5560	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+5578	5578	polyA_site
+			note	major polyA site
+

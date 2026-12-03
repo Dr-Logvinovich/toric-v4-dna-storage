@@ -1,0 +1,55 @@
+>Feature ref|NM_000077.6|
+1	1191	gene
+			gene	CDKN2A
+			gene_syn	ARF
+			gene_syn	CAI2
+			gene_syn	CDK4I
+			gene_syn	CDKN2
+			gene_syn	CMM2
+			gene_syn	INK4
+			gene_syn	INK4A
+			gene_syn	MLM
+			gene_syn	MTS-1
+			gene_syn	MTS1
+			gene_syn	P14
+			gene_syn	P14ARF
+			gene_syn	P16
+			gene_syn	P16INK4
+			gene_syn	P16INK4A
+			gene_syn	P19
+			gene_syn	P19ARF
+			gene_syn	TP16
+			gene_desc	cyclin dependent kinase inhibitor 2A
+			db_xref	GeneID:1029
+			db_xref	HGNC:HGNC:1787
+			db_xref	MIM:600160
+1	393	exon
+			inference	alignment:Splign:2.1.0
+244	714	CDS
+			product	cyclin-dependent kinase inhibitor 2A isoform p16INK4a
+			product	multiple tumor suppressor 1
+			product	cell cycle negative regulator beta
+			product	CDK4 inhibitor p16-INK4
+			product	cyclin-dependent kinase 4 inhibitor A
+			product	cyclin-dependent kinase inhibitor 2A (melanoma, p16, inhibits CDK4)
+			product	alternative reading frame
+			product	CDKN2A/ARF Intron 2 lncRNA
+			product	multiple tumour suppressor 1
+			product	inhibitor of cdk4 A
+			protein_id	ref|NP_000068.1|
+			note	isoform p16INK4a is encoded by transcript variant 1
+			db_xref	CCDS:CCDS6510.1
+394	700	exon
+			inference	alignment:Splign:2.1.0
+701	1191	exon
+			inference	alignment:Splign:2.1.0
+928	933	regulatory
+			note	hexamer: TATAAA
+			regulatory_class	polyA_signal_sequence
+950	950	polyA_site
+			note	major polyA site
+1158	1163	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+1191	1191	polyA_site
+

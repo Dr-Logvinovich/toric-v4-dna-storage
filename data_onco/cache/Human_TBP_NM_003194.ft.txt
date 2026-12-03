@@ -1,0 +1,48 @@
+>Feature ref|NM_003194.5|
+1	1857	gene
+			gene	TBP
+			gene_syn	GTF2D
+			gene_syn	GTF2D1
+			gene_syn	HDL4
+			gene_syn	SCA17
+			gene_syn	TBP1
+			gene_syn	TFIID
+			gene_desc	TATA-box binding protein
+			db_xref	GeneID:6908
+			db_xref	HGNC:HGNC:11588
+			db_xref	MIM:600075
+1	95	exon
+			inference	alignment:Splign:2.1.0
+96	297	exon
+			inference	alignment:Splign:2.1.0
+190	192	misc_feature
+			note	upstream in-frame stop codon
+244	1263	CDS
+			product	TATA-box-binding protein isoform 1
+			product	TATA-box binding protein N-terminal domain
+			product	TATA-box factor
+			product	TATA sequence-binding protein
+			product	transcription initiation factor TFIID TBP subunit
+			protein_id	ref|NP_003185.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS5315.1
+298	740	exon
+			inference	alignment:Splign:2.1.0
+415	528	repeat_region
+			note	expansion of the CAG trinucleotide repeat region is associated with spinocerebellar ataxia 17
+741	828	exon
+			inference	alignment:Splign:2.1.0
+829	920	exon
+			inference	alignment:Splign:2.1.0
+921	1088	exon
+			inference	alignment:Splign:2.1.0
+1089	1183	exon
+			inference	alignment:Splign:2.1.0
+1184	1857	exon
+			inference	alignment:Splign:2.1.0
+1832	1837	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+1857	1857	polyA_site
+			note	major polyA site
+

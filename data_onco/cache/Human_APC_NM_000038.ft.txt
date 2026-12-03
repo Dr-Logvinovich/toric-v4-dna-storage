@@ -1,0 +1,79 @@
+>Feature ref|NM_000038.6|
+1	10704	gene
+			gene	APC
+			gene_syn	BTPS2
+			gene_syn	DESMD
+			gene_syn	DP2
+			gene_syn	DP2.5
+			gene_syn	DP3
+			gene_syn	GS
+			gene_syn	PPP1R46
+			gene_desc	APC regulator of Wnt signaling pathway
+			db_xref	GeneID:324
+			db_xref	HGNC:HGNC:583
+			db_xref	MIM:611731
+1	41	exon
+			inference	alignment:Splign:2.1.0
+42	194	exon
+			inference	alignment:Splign:2.1.0
+51	53	misc_feature
+			note	upstream in-frame stop codon
+60	8591	CDS
+			product	adenomatous polyposis coli protein isoform b
+			product	adenomatous polyposis coli protein
+			product	WNT signaling pathway regulator
+			product	adenomatosis polyposis coli tumor suppressor
+			product	deleted in polyposis 2.5
+			product	protein phosphatase 1, regulatory subunit 46
+			product	adenomatous polyposis coli (APC)
+			product	epididymis secretory sperm binding protein
+			product	APC, WNT signaling pathway regulator
+			protein_id	ref|NP_000029.2|
+			note	isoform b is encoded by transcript variant 3
+			db_xref	CCDS:CCDS4107.1
+195	279	exon
+			inference	alignment:Splign:2.1.0
+280	481	exon
+			inference	alignment:Splign:2.1.0
+482	590	exon
+			inference	alignment:Splign:2.1.0
+591	704	exon
+			inference	alignment:Splign:2.1.0
+705	788	exon
+			inference	alignment:Splign:2.1.0
+789	893	exon
+			inference	alignment:Splign:2.1.0
+894	992	exon
+			inference	alignment:Splign:2.1.0
+993	1371	exon
+			inference	alignment:Splign:2.1.0
+1372	1467	exon
+			inference	alignment:Splign:2.1.0
+1468	1607	exon
+			inference	alignment:Splign:2.1.0
+1608	1685	exon
+			inference	alignment:Splign:2.1.0
+1686	1802	exon
+			inference	alignment:Splign:2.1.0
+1803	2017	exon
+			inference	alignment:Splign:2.1.0
+2018	10704	exon
+			inference	alignment:Splign:2.1.0
+9422	9427	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+9444	9444	polyA_site
+			note	major polyA site
+9584	9589	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+9618	9618	polyA_site
+10502	10507	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+10529	10529	polyA_site
+10682	10687	regulatory
+			note	hexamer: CATAAA
+			regulatory_class	polyA_signal_sequence
+10704	10704	polyA_site
+

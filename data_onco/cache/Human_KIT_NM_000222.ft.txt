@@ -1,0 +1,77 @@
+>Feature ref|NM_000222.3|
+1	5147	gene
+			gene	KIT
+			gene_syn	C-Kit
+			gene_syn	CD117
+			gene_syn	MASTC
+			gene_syn	PBT
+			gene_syn	SCFR
+			gene_desc	KIT proto-oncogene, receptor tyrosine kinase
+			db_xref	GeneID:3815
+			db_xref	HGNC:HGNC:6342
+			db_xref	MIM:164920
+1	125	exon
+			inference	alignment:Splign:2.1.0
+1	1	misc_feature
+			note	major transcription initiation site
+59	2989	CDS
+			product	mast/stem cell growth factor receptor Kit isoform 1 precursor
+			product	proto-oncogene tyrosine-protein kinase Kit
+			product	v-kit Hardy-Zuckerman 4 feline sarcoma viral oncogene-like protein
+			product	proto-oncogene c-Kit
+			product	tyrosine-protein kinase Kit
+			product	p145 c-kit
+			product	piebald trait protein
+			product	mast/stem cell growth factor receptor Kit
+			product	v-kit Hardy-Zuckerman 4 feline sarcoma viral oncogene homolog
+			product	c-Kit protooncogene
+			EC_number	2.7.10.1
+			protein_id	ref|NP_000213.1|
+			note	isoform 1 precursor is encoded by transcript variant 1
+			db_xref	CCDS:CCDS3496.1
+126	395	exon
+			inference	alignment:Splign:2.1.0
+396	677	exon
+			inference	alignment:Splign:2.1.0
+678	814	exon
+			inference	alignment:Splign:2.1.0
+815	983	exon
+			inference	alignment:Splign:2.1.0
+984	1173	exon
+			inference	alignment:Splign:2.1.0
+1174	1289	exon
+			inference	alignment:Splign:2.1.0
+1290	1404	exon
+			inference	alignment:Splign:2.1.0
+1405	1598	exon
+			inference	alignment:Splign:2.1.0
+1599	1705	exon
+			inference	alignment:Splign:2.1.0
+1706	1832	exon
+			inference	alignment:Splign:2.1.0
+1833	1937	exon
+			inference	alignment:Splign:2.1.0
+1938	2048	exon
+			inference	alignment:Splign:2.1.0
+2049	2199	exon
+			inference	alignment:Splign:2.1.0
+2200	2291	exon
+			inference	alignment:Splign:2.1.0
+2292	2419	exon
+			inference	alignment:Splign:2.1.0
+2420	2542	exon
+			inference	alignment:Splign:2.1.0
+2543	2654	exon
+			inference	alignment:Splign:2.1.0
+2655	2754	exon
+			inference	alignment:Splign:2.1.0
+2755	2860	exon
+			inference	alignment:Splign:2.1.0
+2861	5147	exon
+			inference	alignment:Splign:2.1.0
+5123	5128	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+5147	5147	polyA_site
+			note	major polyA site
+

@@ -1,0 +1,56 @@
+>Feature ref|NM_001904.4|
+1	3661	gene
+			gene	CTNNB1
+			gene_syn	armadillo
+			gene_syn	CTNNB
+			gene_syn	EVR7
+			gene_syn	MRD19
+			gene_syn	NEDSDV
+			gene_desc	catenin beta 1
+			db_xref	GeneID:1499
+			db_xref	HGNC:HGNC:2514
+			db_xref	MIM:116806
+1	166	exon
+			inference	alignment:Splign:2.1.0
+167	227	exon
+			inference	alignment:Splign:2.1.0
+173	175	misc_feature
+			note	upstream in-frame stop codon
+215	2560	CDS
+			product	catenin beta-1 isoform 1
+			product	catenin (cadherin-associated protein), beta 1, 88kDa
+			protein_id	ref|NP_001895.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS2694.1
+228	455	exon
+			inference	alignment:Splign:2.1.0
+456	709	exon
+			inference	alignment:Splign:2.1.0
+710	948	exon
+			inference	alignment:Splign:2.1.0
+949	1150	exon
+			inference	alignment:Splign:2.1.0
+1151	1295	exon
+			inference	alignment:Splign:2.1.0
+1296	1399	exon
+			inference	alignment:Splign:2.1.0
+1400	1738	exon
+			inference	alignment:Splign:2.1.0
+1739	1897	exon
+			inference	alignment:Splign:2.1.0
+1898	2017	exon
+			inference	alignment:Splign:2.1.0
+2018	2168	exon
+			inference	alignment:Splign:2.1.0
+2169	2290	exon
+			inference	alignment:Splign:2.1.0
+2291	2351	exon
+			inference	alignment:Splign:2.1.0
+2352	3661	exon
+			inference	alignment:Splign:2.1.0
+3642	3647	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+3661	3661	polyA_site
+			note	major polyA site
+

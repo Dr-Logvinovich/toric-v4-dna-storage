@@ -1,0 +1,42 @@
+>Feature ref|NM_004077.3|
+1	2915	gene
+			gene	CS
+			gene_desc	citrate synthase
+			db_xref	GeneID:1431
+			db_xref	HGNC:HGNC:2422
+			db_xref	MIM:118950
+1	171	exon
+			inference	alignment:Splign:2.1.0
+130	1530	CDS
+			product	citrate synthase, mitochondrial precursor
+			product	citrate synthase, mitochondrial
+			product	citrate (Si)-synthase
+			EC_number	2.3.3.1
+			protein_id	ref|NP_004068.2|
+			db_xref	CCDS:CCDS8913.1
+172	222	exon
+			inference	alignment:Splign:2.1.0
+223	330	exon
+			inference	alignment:Splign:2.1.0
+331	396	exon
+			inference	alignment:Splign:2.1.0
+397	528	exon
+			inference	alignment:Splign:2.1.0
+529	717	exon
+			inference	alignment:Splign:2.1.0
+718	917	exon
+			inference	alignment:Splign:2.1.0
+918	1047	exon
+			inference	alignment:Splign:2.1.0
+1048	1149	exon
+			inference	alignment:Splign:2.1.0
+1150	1359	exon
+			inference	alignment:Splign:2.1.0
+1360	2915	exon
+			inference	alignment:Splign:2.1.0
+2893	2898	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+2915	2915	polyA_site
+			note	major polyA site
+

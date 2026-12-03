@@ -1,0 +1,35 @@
+>Feature ref|NM_053056.3|
+1	4238	gene
+			gene	CCND1
+			gene_syn	BCL1
+			gene_syn	D11S287E
+			gene_syn	PRAD1
+			gene_syn	U21B31
+			gene_desc	cyclin D1
+			db_xref	GeneID:595
+			db_xref	HGNC:HGNC:1582
+			db_xref	MIM:168461
+1	356	exon
+			inference	alignment:Splign:2.1.0
+159	1046	CDS
+			product	G1/S-specific cyclin-D1
+			product	B-cell CLL/lymphoma 1
+			product	BCL-1 oncogene
+			product	PRAD1 oncogene
+			product	B-cell lymphoma 1 protein
+			protein_id	ref|NP_444284.1|
+			db_xref	CCDS:CCDS8191.1
+357	572	exon
+			inference	alignment:Splign:2.1.0
+573	732	exon
+			inference	alignment:Splign:2.1.0
+733	881	exon
+			inference	alignment:Splign:2.1.0
+882	4238	exon
+			inference	alignment:Splign:2.1.0
+4218	4223	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+4238	4238	polyA_site
+			note	major polyA site
+

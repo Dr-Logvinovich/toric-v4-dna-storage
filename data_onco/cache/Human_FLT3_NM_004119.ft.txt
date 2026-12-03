@@ -1,0 +1,84 @@
+>Feature ref|NM_004119.3|
+1	3826	gene
+			gene	FLT3
+			gene_syn	CD135
+			gene_syn	FLK-2
+			gene_syn	FLK2
+			gene_syn	STK1
+			gene_desc	fms related receptor tyrosine kinase 3
+			db_xref	GeneID:2322
+			db_xref	HGNC:HGNC:3765
+			db_xref	MIM:136351
+1	109	exon
+			inference	alignment:Splign:2.1.0
+67	3048	CDS
+			product	receptor-type tyrosine-protein kinase FLT3 1 isoform precursor
+			product	fetal liver kinase 2
+			product	growth factor receptor tyrosine kinase type III
+			product	FL cytokine receptor
+			product	CD135 antigen
+			product	stem cell tyrosine kinase 1
+			product	receptor-type tyrosine-protein kinase FLT3
+			product	fms-like tyrosine kinase 3
+			product	fms related tyrosine kinase 3
+			EC_number	2.7.10.1
+			protein_id	ref|NP_004110.2|
+			note	1 isoform precursor is encoded by transcript variant 1
+			db_xref	CCDS:CCDS31953.1
+110	231	exon
+			inference	alignment:Splign:2.1.0
+232	434	exon
+			inference	alignment:Splign:2.1.0
+435	550	exon
+			inference	alignment:Splign:2.1.0
+551	680	exon
+			inference	alignment:Splign:2.1.0
+681	808	exon
+			inference	alignment:Splign:2.1.0
+809	948	exon
+			inference	alignment:Splign:2.1.0
+949	1102	exon
+			inference	alignment:Splign:2.1.0
+1103	1271	exon
+			inference	alignment:Splign:2.1.0
+1272	1375	exon
+			inference	alignment:Splign:2.1.0
+1376	1484	exon
+			inference	alignment:Splign:2.1.0
+1485	1663	exon
+			inference	alignment:Splign:2.1.0
+1664	1770	exon
+			inference	alignment:Splign:2.1.0
+1771	1903	exon
+			inference	alignment:Splign:2.1.0
+1904	2008	exon
+			inference	alignment:Splign:2.1.0
+2009	2119	exon
+			inference	alignment:Splign:2.1.0
+2120	2273	exon
+			inference	alignment:Splign:2.1.0
+2274	2356	exon
+			inference	alignment:Splign:2.1.0
+2357	2484	exon
+			inference	alignment:Splign:2.1.0
+2485	2607	exon
+			inference	alignment:Splign:2.1.0
+2608	2719	exon
+			inference	alignment:Splign:2.1.0
+2720	2819	exon
+			inference	alignment:Splign:2.1.0
+2820	2925	exon
+			inference	alignment:Splign:2.1.0
+2926	3826	exon
+			inference	alignment:Splign:2.1.0
+3466	3471	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+3486	3486	polyA_site
+			note	major polyA site
+3803	3808	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+3826	3826	polyA_site
+			note	major polyA site
+

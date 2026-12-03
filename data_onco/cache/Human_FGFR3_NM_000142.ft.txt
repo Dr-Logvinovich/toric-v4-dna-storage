@@ -1,0 +1,64 @@
+>Feature ref|NM_000142.5|
+1	4301	gene
+			gene	FGFR3
+			gene_syn	ACH
+			gene_syn	CD333
+			gene_syn	CEK2
+			gene_syn	HSFGFR3EX
+			gene_syn	JTK4
+			gene_desc	fibroblast growth factor receptor 3
+			db_xref	GeneID:2261
+			db_xref	HGNC:HGNC:3690
+			db_xref	MIM:134934
+1	173	exon
+			inference	alignment:Splign:2.1.0
+174	384	exon
+			inference	alignment:Splign:2.1.0
+276	2696	CDS
+			product	fibroblast growth factor receptor 3 isoform 1 precursor
+			product	hydroxyaryl-protein kinase
+			product	tyrosine kinase JTK4
+			product	FGFR-3
+			product	fibroblast growth factor receptor 3-S
+			EC_number	2.7.10.1
+			protein_id	ref|NP_000133.1|
+			note	isoform 1 precursor is encoded by transcript variant 1
+			db_xref	CCDS:CCDS3353.1
+385	654	exon
+			inference	alignment:Splign:2.1.0
+655	720	exon
+			inference	alignment:Splign:2.1.0
+721	890	exon
+			inference	alignment:Splign:2.1.0
+891	1014	exon
+			inference	alignment:Splign:2.1.0
+1015	1205	exon
+			inference	alignment:Splign:2.1.0
+1206	1350	exon
+			inference	alignment:Splign:2.1.0
+1351	1541	exon
+			inference	alignment:Splign:2.1.0
+1542	1687	exon
+			inference	alignment:Splign:2.1.0
+1688	1809	exon
+			inference	alignment:Splign:2.1.0
+1810	1920	exon
+			inference	alignment:Splign:2.1.0
+1921	2111	exon
+			inference	alignment:Splign:2.1.0
+2112	2234	exon
+			inference	alignment:Splign:2.1.0
+2235	2305	exon
+			inference	alignment:Splign:2.1.0
+2306	2443	exon
+			inference	alignment:Splign:2.1.0
+2444	2549	exon
+			inference	alignment:Splign:2.1.0
+2550	4301	exon
+			inference	alignment:Splign:2.1.0
+4280	4285	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+4301	4301	polyA_site
+			note	major polyA site
+

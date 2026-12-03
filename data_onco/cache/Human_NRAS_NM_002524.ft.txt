@@ -1,0 +1,51 @@
+>Feature ref|NM_002524.5|
+1	4326	gene
+			gene	NRAS
+			gene_syn	ALPS4
+			gene_syn	CMNS
+			gene_syn	N-ras
+			gene_syn	NCMS
+			gene_syn	NRAS1
+			gene_syn	NS6
+			gene_syn	RALD1
+			gene_desc	NRAS proto-oncogene, GTPase
+			db_xref	GeneID:4893
+			db_xref	HGNC:HGNC:7989
+			db_xref	MIM:164790
+1	114	exon
+			inference	alignment:Splign:2.1.0
+111	113	misc_feature
+			note	upstream in-frame stop codon
+115	242	exon
+			inference	alignment:Splign:2.1.0
+132	701	CDS
+			product	GTPase NRas
+			product	v-ras neuroblastoma RAS viral oncogene homolog
+			product	N-ras protein part 4
+			product	neuroblastoma RAS viral (v-ras) oncogene homolog
+			product	transforming protein N-Ras
+			product	neuroblastoma RAS viral oncogene homolog
+			product	proto-oncogene GTPase
+			EC_number	3.6.5.2
+			protein_id	ref|NP_002515.1|
+			db_xref	CCDS:CCDS877.1
+243	421	exon
+			inference	alignment:Splign:2.1.0
+422	581	exon
+			inference	alignment:Splign:2.1.0
+582	705	exon
+			inference	alignment:Splign:2.1.0
+706	744	exon
+			inference	alignment:Splign:2.1.0
+745	4326	exon
+			inference	alignment:Splign:2.1.0
+1811	1816	regulatory
+			note	hexamer: AATATA
+			regulatory_class	polyA_signal_sequence
+1832	1832	polyA_site
+4294	4299	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+4326	4326	polyA_site
+			note	major polyA site
+

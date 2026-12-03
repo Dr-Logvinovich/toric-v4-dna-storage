@@ -1,0 +1,86 @@
+>Feature ref|NM_000321.3|
+1	4768	gene
+			gene	RB1
+			gene_syn	OSRC
+			gene_syn	p105-Rb
+			gene_syn	p110-RB1
+			gene_syn	pp110
+			gene_syn	PPP1R130
+			gene_syn	pRb
+			gene_syn	RB
+			gene_desc	RB transcriptional corepressor 1
+			db_xref	GeneID:5925
+			db_xref	HGNC:HGNC:9884
+			db_xref	MIM:614041
+1	299	exon
+			inference	alignment:Splign:2.1.0
+61	63	misc_feature
+			note	upstream in-frame stop codon
+163	2949	CDS
+			product	retinoblastoma-associated protein isoform 1
+			product	retinoblastoma-associated protein
+			product	prepro-retinoblastoma-associated protein
+			product	protein phosphatase 1, regulatory subunit 130
+			product	retinoblastoma suspectibility protein
+			product	retinoblastoma 1
+			protein_id	ref|NP_000312.2|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS31973.1
+300	426	exon
+			inference	alignment:Splign:2.1.0
+427	542	exon
+			inference	alignment:Splign:2.1.0
+543	662	exon
+			inference	alignment:Splign:2.1.0
+663	701	exon
+			inference	alignment:Splign:2.1.0
+702	769	exon
+			inference	alignment:Splign:2.1.0
+770	880	exon
+			inference	alignment:Splign:2.1.0
+881	1023	exon
+			inference	alignment:Splign:2.1.0
+1024	1101	exon
+			inference	alignment:Splign:2.1.0
+1102	1211	exon
+			inference	alignment:Splign:2.1.0
+1212	1289	exon
+			inference	alignment:Splign:2.1.0
+1290	1377	exon
+			inference	alignment:Splign:2.1.0
+1378	1494	exon
+			inference	alignment:Splign:2.1.0
+1495	1551	exon
+			inference	alignment:Splign:2.1.0
+1552	1583	exon
+			inference	alignment:Splign:2.1.0
+1584	1660	exon
+			inference	alignment:Splign:2.1.0
+1661	1857	exon
+			inference	alignment:Splign:2.1.0
+1858	1976	exon
+			inference	alignment:Splign:2.1.0
+1977	2122	exon
+			inference	alignment:Splign:2.1.0
+2123	2268	exon
+			inference	alignment:Splign:2.1.0
+2269	2373	exon
+			inference	alignment:Splign:2.1.0
+2374	2487	exon
+			inference	alignment:Splign:2.1.0
+2488	2651	exon
+			inference	alignment:Splign:2.1.0
+2652	2682	exon
+			inference	alignment:Splign:2.1.0
+2683	2825	exon
+			inference	alignment:Splign:2.1.0
+2826	2875	exon
+			inference	alignment:Splign:2.1.0
+2876	4768	exon
+			inference	alignment:Splign:2.1.0
+4743	4748	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+4768	4768	polyA_site
+			note	major polyA site
+

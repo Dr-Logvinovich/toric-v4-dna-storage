@@ -1,0 +1,67 @@
+>Feature ref|NM_004656.4|
+1	3600	gene
+			gene	BAP1
+			gene_syn	HUCEP-13
+			gene_syn	hucep-6
+			gene_syn	KURIS
+			gene_syn	TPDS1
+			gene_syn	UBM2
+			gene_syn	UCHL2
+			gene_syn	UVM2
+			gene_desc	BRCA1 associated deubiquitinase 1
+			db_xref	GeneID:8314
+			db_xref	HGNC:HGNC:950
+			db_xref	MIM:603089
+1	167	exon
+			inference	alignment:Splign:2.1.0
+38	40	misc_feature
+			note	upstream in-frame stop codon
+131	2320	CDS
+			product	ubiquitin carboxyl-terminal hydrolase BAP1 isoform 1
+			product	cerebral protein-13
+			product	cerebral protein 6
+			product	BRCA1 associated protein 1
+			product	ubiquitin carboxy-terminal hydrolase L2
+			product	BRCA1 associated protein-1 (ubiquitin carboxy-terminal hydrolase)
+			EC_number	3.4.19.12
+			protein_id	ref|NP_004647.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS2853.1
+168	197	exon
+			inference	alignment:Splign:2.1.0
+198	252	exon
+			inference	alignment:Splign:2.1.0
+253	385	exon
+			inference	alignment:Splign:2.1.0
+386	505	exon
+			inference	alignment:Splign:2.1.0
+506	567	exon
+			inference	alignment:Splign:2.1.0
+568	710	exon
+			inference	alignment:Splign:2.1.0
+711	789	exon
+			inference	alignment:Splign:2.1.0
+790	913	exon
+			inference	alignment:Splign:2.1.0
+914	1061	exon
+			inference	alignment:Splign:2.1.0
+1062	1246	exon
+			inference	alignment:Splign:2.1.0
+1247	1380	exon
+			inference	alignment:Splign:2.1.0
+1381	1859	exon
+			inference	alignment:Splign:2.1.0
+1860	2020	exon
+			inference	alignment:Splign:2.1.0
+2021	2113	exon
+			inference	alignment:Splign:2.1.0
+2114	2186	exon
+			inference	alignment:Splign:2.1.0
+2187	3600	exon
+			inference	alignment:Splign:2.1.0
+3570	3575	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+3600	3600	polyA_site
+			note	major polyA site
+

@@ -1,0 +1,68 @@
+>Feature ref|NM_001402.6|
+1	3512	gene
+			gene	EEF1A1
+			gene_syn	CCS-3
+			gene_syn	CCS3
+			gene_syn	EE1A1
+			gene_syn	EEF-1
+			gene_syn	EEF1A
+			gene_syn	eEF1A-1
+			gene_syn	EF-Tu
+			gene_syn	EF1A
+			gene_syn	EF1A1
+			gene_syn	EF1alpha1
+			gene_syn	GRAF-1EF
+			gene_syn	LENG7
+			gene_syn	PTI1
+			gene_desc	eukaryotic translation elongation factor 1 alpha 1
+			db_xref	GeneID:1915
+			db_xref	HGNC:HGNC:3189
+			db_xref	MIM:130590
+1	33	exon
+			inference	alignment:Splign:2.1.0
+1	1	misc_feature
+			note	predominant transcription initiation site
+34	207	exon
+			inference	alignment:Splign:2.1.0
+40	42	misc_feature
+			note	upstream in-frame stop codon
+64	1452	CDS
+			product	elongation factor 1-alpha 1
+			product	cervical cancer suppressor 3
+			product	eukaryotic translation elongation factor 1 alpha 1-like 14
+			product	leukocyte receptor cluster (LRC) member 7
+			product	CTCL tumor antigen
+			product	translation elongation factor 1 alpha 1-like 14
+			product	prostate tumor-inducing protein 1
+			product	EF1a-like protein
+			product	glucocorticoid receptor AF-1 specific elongation factor
+			product	elongation factor 1 alpha subunit
+			product	elongation factor Tu
+			product	EF-1-alpha-1
+			product	eukaryotic elongation factor 1 A-1
+			product	leukocyte receptor cluster member 7
+			product	epididymis secretory sperm binding protein
+			protein_id	ref|NP_001393.1|
+			db_xref	CCDS:CCDS4980.1
+208	387	exon
+			inference	alignment:Splign:2.1.0
+388	684	exon
+			inference	alignment:Splign:2.1.0
+685	835	exon
+			inference	alignment:Splign:2.1.0
+836	1092	exon
+			inference	alignment:Splign:2.1.0
+1093	1327	exon
+			inference	alignment:Splign:2.1.0
+1328	3512	exon
+			inference	alignment:Splign:2.1.0
+1726	1731	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+1747	1747	polyA_site
+			note	major polyA site
+3494	3499	regulatory
+			note	hexamer: AATGAA
+			regulatory_class	polyA_signal_sequence
+3512	3512	polyA_site
+

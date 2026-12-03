@@ -1,0 +1,106 @@
+>Feature ref|NM_006218.4|
+1	9259	gene
+			gene	PIK3CA
+			gene_syn	CCM4
+			gene_syn	CLAPO
+			gene_syn	CLOVE
+			gene_syn	CWS5
+			gene_syn	HMH
+			gene_syn	MCAP
+			gene_syn	MCM
+			gene_syn	MCMTC
+			gene_syn	p110-alpha
+			gene_syn	PI3K
+			gene_syn	PI3K-alpha
+			gene_desc	phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit alpha
+			db_xref	GeneID:5290
+			db_xref	HGNC:HGNC:8975
+			db_xref	MIM:171834
+1	247	exon
+			inference	alignment:Splign:2.1.0
+248	675	exon
+			inference	alignment:Splign:2.1.0
+300	302	misc_feature
+			note	upstream in-frame stop codon
+324	3530	CDS
+			product	phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit alpha isoform
+			product	phosphatidylinositol 3-kinase, catalytic, alpha polypeptide
+			product	phosphoinositide 3-kinase alpha
+			product	phosphatidylinositol 3-kinase, catalytic, 110-KD, alpha
+			product	phosphoinositide-3-kinase, catalytic, alpha polypeptide
+			product	PI3-kinase p110 subunit alpha
+			product	ptdIns-3-kinase subunit p110-alpha
+			product	phosphatidylinositol-4,5-bisphosphate 3-kinase 110 kDa catalytic subunit alpha
+			product	serine/threonine protein kinase PIK3CA
+			product	mutant phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit alpha
+			EC_number	2.7.1.137
+			EC_number	2.7.11.1
+			EC_number	2.7.1.153
+			protein_id	ref|NP_006209.2|
+			db_xref	CCDS:CCDS43171.1
+676	885	exon
+			inference	alignment:Splign:2.1.0
+886	1136	exon
+			inference	alignment:Splign:2.1.0
+1137	1382	exon
+			inference	alignment:Splign:2.1.0
+1383	1468	exon
+			inference	alignment:Splign:2.1.0
+1469	1574	exon
+			inference	alignment:Splign:2.1.0
+1575	1727	exon
+			inference	alignment:Splign:2.1.0
+1728	1862	exon
+			inference	alignment:Splign:2.1.0
+1863	1987	exon
+			inference	alignment:Splign:2.1.0
+1988	2069	exon
+			inference	alignment:Splign:2.1.0
+2070	2234	exon
+			inference	alignment:Splign:2.1.0
+2235	2338	exon
+			inference	alignment:Splign:2.1.0
+2339	2510	exon
+			inference	alignment:Splign:2.1.0
+2511	2617	exon
+			inference	alignment:Splign:2.1.0
+2618	2739	exon
+			inference	alignment:Splign:2.1.0
+2740	2818	exon
+			inference	alignment:Splign:2.1.0
+2819	2989	exon
+			inference	alignment:Splign:2.1.0
+2990	3107	exon
+			inference	alignment:Splign:2.1.0
+3108	3259	exon
+			inference	alignment:Splign:2.1.0
+3260	9259	exon
+			inference	alignment:Splign:2.1.0
+3980	3985	regulatory
+			note	hexamer: ATTACA
+			regulatory_class	polyA_signal_sequence
+4000	4000	polyA_site
+			note	major polyA site
+4131	4136	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+4152	4152	polyA_site
+			note	major polyA site
+4466	4471	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+4491	4491	polyA_site
+6659	6659	polyA_site
+7501	7506	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+7519	7519	polyA_site
+8542	8547	regulatory
+			note	hexamer: AATATA
+			regulatory_class	polyA_signal_sequence
+8563	8563	polyA_site
+9237	9242	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+9259	9259	polyA_site
+

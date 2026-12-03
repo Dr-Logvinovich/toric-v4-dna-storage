@@ -1,0 +1,43 @@
+>Feature ref|NM_012423.4|
+1	1127	gene
+			gene	RPL13A
+			gene_syn	L13A
+			gene_syn	TSTA1
+			gene_syn	uL13
+			gene_desc	ribosomal protein L13a
+			db_xref	GeneID:23521
+			db_xref	HGNC:HGNC:10304
+			db_xref	MIM:619225
+1	37	exon
+			inference	alignment:Splign:2.1.0
+23	634	CDS
+			product	large ribosomal subunit protein uL13 isoform 1
+			product	tissue specific transplantation antigen 1
+			product	60S ribosomal protein L13a
+			product	23 kDa highly basic protein
+			product	large ribosomal subunit protein uL13
+			product	epididymis secretory sperm binding protein
+			product	highly basic protein 23 kDa
+			protein_id	ref|NP_036555.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS12768.1
+38	110	exon
+			inference	alignment:Splign:2.1.0
+111	176	exon
+			inference	alignment:Splign:2.1.0
+177	278	exon
+			inference	alignment:Splign:2.1.0
+279	364	exon
+			inference	alignment:Splign:2.1.0
+365	424	exon
+			inference	alignment:Splign:2.1.0
+425	547	exon
+			inference	alignment:Splign:2.1.0
+548	1127	exon
+			inference	alignment:Splign:2.1.0
+1107	1112	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+1127	1127	polyA_site
+			note	major polyA site
+

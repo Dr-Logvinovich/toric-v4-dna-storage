@@ -1,0 +1,56 @@
+>Feature ref|NM_007194.4|
+1	1844	gene
+			gene	CHEK2
+			gene_syn	CDS1
+			gene_syn	CHK2
+			gene_syn	hCds1
+			gene_syn	HuCds1
+			gene_syn	LFS2
+			gene_syn	PP1425
+			gene_syn	RAD53
+			gene_syn	TPDS4
+			gene_desc	checkpoint kinase 2
+			db_xref	GeneID:11200
+			db_xref	HGNC:HGNC:16627
+			db_xref	MIM:604373
+1	52	exon
+			inference	alignment:Splign:2.1.0
+53	377	exon
+			inference	alignment:Splign:2.1.0
+59	1690	CDS
+			product	serine/threonine-protein kinase Chk2 isoform a
+			product	checkpoint-like protein CHK2
+			product	serine/threonine-protein kinase CHK2
+			product	CHK2 checkpoint homolog
+			product	cds1 homolog
+			EC_number	2.7.11.1
+			protein_id	ref|NP_009125.1|
+			note	isoform a is encoded by transcript variant 1
+			db_xref	CCDS:CCDS13843.1
+378	502	exon
+			inference	alignment:Splign:2.1.0
+503	650	exon
+			inference	alignment:Splign:2.1.0
+651	741	exon
+			inference	alignment:Splign:2.1.0
+742	850	exon
+			inference	alignment:Splign:2.1.0
+851	904	exon
+			inference	alignment:Splign:2.1.0
+905	966	exon
+			inference	alignment:Splign:2.1.0
+967	1066	exon
+			inference	alignment:Splign:2.1.0
+1067	1153	exon
+			inference	alignment:Splign:2.1.0
+1154	1317	exon
+			inference	alignment:Splign:2.1.0
+1318	1433	exon
+			inference	alignment:Splign:2.1.0
+1434	1519	exon
+			inference	alignment:Splign:2.1.0
+1520	1600	exon
+			inference	alignment:Splign:2.1.0
+1601	1844	exon
+			inference	alignment:Splign:2.1.0
+

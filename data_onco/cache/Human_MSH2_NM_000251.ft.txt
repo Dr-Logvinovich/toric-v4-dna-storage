@@ -1,0 +1,64 @@
+>Feature ref|NM_000251.4|
+1	3302	gene
+			gene	MSH2
+			gene_syn	COCA1
+			gene_syn	FCC1
+			gene_syn	hMSH2
+			gene_syn	HNPCC
+			gene_syn	HNPCC1
+			gene_syn	LCFS2
+			gene_syn	LYNCH1
+			gene_syn	MMRCS2
+			gene_syn	MSH-2
+			gene_desc	mutS homolog 2
+			db_xref	GeneID:4436
+			db_xref	HGNC:HGNC:7325
+			db_xref	MIM:609309
+1	434	exon
+			inference	alignment:Splign:2.1.0
+209	211	misc_feature
+			note	upstream in-frame stop codon
+224	3028	CDS
+			product	DNA mismatch repair protein Msh2 isoform 1
+			product	mutS homolog 2, colon cancer, nonpolyposis type 1
+			product	DNA mismatch repair protein Msh2 transcript
+			product	MutS-like 2
+			protein_id	ref|NP_000242.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS1834.1
+435	589	exon
+			inference	alignment:Splign:2.1.0
+590	868	exon
+			inference	alignment:Splign:2.1.0
+869	1015	exon
+			inference	alignment:Splign:2.1.0
+1016	1165	exon
+			inference	alignment:Splign:2.1.0
+1166	1299	exon
+			inference	alignment:Splign:2.1.0
+1300	1499	exon
+			inference	alignment:Splign:2.1.0
+1500	1609	exon
+			inference	alignment:Splign:2.1.0
+1610	1733	exon
+			inference	alignment:Splign:2.1.0
+1734	1884	exon
+			inference	alignment:Splign:2.1.0
+1885	1982	exon
+			inference	alignment:Splign:2.1.0
+1983	2228	exon
+			inference	alignment:Splign:2.1.0
+2229	2433	exon
+			inference	alignment:Splign:2.1.0
+2434	2681	exon
+			inference	alignment:Splign:2.1.0
+2682	2857	exon
+			inference	alignment:Splign:2.1.0
+2858	3302	exon
+			inference	alignment:Splign:2.1.0
+3279	3284	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+3302	3302	polyA_site
+			note	major polyA site
+

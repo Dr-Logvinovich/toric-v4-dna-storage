@@ -1,0 +1,39 @@
+>Feature ref|NM_001101.5|
+1	1812	gene
+			gene	ACTB
+			gene_syn	BKRNS
+			gene_syn	BNS
+			gene_syn	BRWS1
+			gene_syn	CSMH
+			gene_syn	DDS1
+			gene_syn	PS1TP5BP1
+			gene_syn	THC8
+			gene_desc	actin beta
+			db_xref	GeneID:60
+			db_xref	HGNC:HGNC:132
+			db_xref	MIM:102630
+1	78	exon
+			inference	alignment:Splign:2.1.0
+79	207	exon
+			inference	alignment:Splign:2.1.0
+85	1212	CDS
+			product	actin, cytoplasmic 1
+			product	beta cytoskeletal actin
+			product	PS1TP5-binding protein 1
+			product	I(2)-actin
+			protein_id	ref|NP_001092.1|
+			db_xref	CCDS:CCDS5341.1
+208	447	exon
+			inference	alignment:Splign:2.1.0
+448	886	exon
+			inference	alignment:Splign:2.1.0
+887	1068	exon
+			inference	alignment:Splign:2.1.0
+1069	1812	exon
+			inference	alignment:Splign:2.1.0
+1787	1792	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+1812	1812	polyA_site
+			note	major polyA site
+

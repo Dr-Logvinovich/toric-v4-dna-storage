@@ -1,0 +1,73 @@
+>Feature ref|NM_000249.5|
+1	2525	gene
+			gene	MLH1
+			gene_syn	COCA2
+			gene_syn	FCC2
+			gene_syn	hMLH1
+			gene_syn	HNPCC
+			gene_syn	HNPCC2
+			gene_syn	LYNCH2
+			gene_syn	MLH-1
+			gene_syn	MMRCS1
+			gene_desc	mutL homolog 1
+			db_xref	GeneID:4292
+			db_xref	HGNC:HGNC:7127
+			db_xref	MIM:120436
+1	177	exon
+			inference	alignment:Splign:2.1.0
+23	25	misc_feature
+			note	upstream in-frame stop codon
+62	2332	CDS
+			product	DNA mismatch repair protein Mlh1 isoform 1
+			product	DNA mismatch repair protein Mlh1
+			product	mutL homolog 1, colon cancer, nonpolyposis type 2
+			protein_id	ref|NP_000240.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS2663.1
+178	268	exon
+			inference	alignment:Splign:2.1.0
+269	367	exon
+			inference	alignment:Splign:2.1.0
+368	441	exon
+			inference	alignment:Splign:2.1.0
+442	514	exon
+			inference	alignment:Splign:2.1.0
+515	606	exon
+			inference	alignment:Splign:2.1.0
+607	649	exon
+			inference	alignment:Splign:2.1.0
+650	738	exon
+			inference	alignment:Splign:2.1.0
+739	851	exon
+			inference	alignment:Splign:2.1.0
+852	945	exon
+			inference	alignment:Splign:2.1.0
+946	1099	exon
+			inference	alignment:Splign:2.1.0
+1100	1470	exon
+			inference	alignment:Splign:2.1.0
+1471	1619	exon
+			inference	alignment:Splign:2.1.0
+1620	1728	exon
+			inference	alignment:Splign:2.1.0
+1729	1792	exon
+			inference	alignment:Splign:2.1.0
+1793	1957	exon
+			inference	alignment:Splign:2.1.0
+1958	2050	exon
+			inference	alignment:Splign:2.1.0
+2051	2164	exon
+			inference	alignment:Splign:2.1.0
+2165	2525	exon
+			inference	alignment:Splign:2.1.0
+2501	2506	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+2505	2510	regulatory
+			note	hexamer: AATAGA
+			regulatory_class	polyA_signal_sequence
+2520	2520	polyA_site
+			note	major polyA site
+2525	2525	polyA_site
+			note	major polyA site
+

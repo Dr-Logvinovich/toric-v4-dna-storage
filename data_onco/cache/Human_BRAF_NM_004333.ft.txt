@@ -1,0 +1,97 @@
+>Feature ref|NM_004333.6|
+1	6459	gene
+			gene	BRAF
+			gene_syn	B-raf
+			gene_syn	B-RAF1
+			gene_syn	BRAF-1
+			gene_syn	BRAF1
+			gene_syn	NS7
+			gene_syn	RAFB1
+			gene_desc	B-Raf proto-oncogene, serine/threonine kinase
+			db_xref	GeneID:673
+			db_xref	HGNC:HGNC:1097
+			db_xref	MIM:164757
+1	364	exon
+			inference	alignment:Splign:2.1.0
+53	55	misc_feature
+			note	upstream in-frame stop codon
+227	2527	CDS
+			product	serine/threonine-protein kinase B-raf isoform 1
+			product	serine/threonine-protein kinase B-raf
+			product	B-Raf serine/threonine-protein
+			product	B-Raf proto-oncogene serine/threonine-protein kinase (p94)
+			product	murine sarcoma viral (v-raf) oncogene homolog B1
+			product	v-raf murine sarcoma viral oncogene homolog B1
+			product	v-raf murine sarcoma viral oncogene homolog B
+			product	94 kDa B-raf protein
+			product	proto-oncogene B-Raf
+			EC_number	2.7.11.1
+			protein_id	ref|NP_004324.2|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS5863.1
+365	466	exon
+			inference	alignment:Splign:2.1.0
+467	730	exon
+			inference	alignment:Splign:2.1.0
+731	834	exon
+			inference	alignment:Splign:2.1.0
+835	937	exon
+			inference	alignment:Splign:2.1.0
+938	1086	exon
+			inference	alignment:Splign:2.1.0
+1087	1206	exon
+			inference	alignment:Splign:2.1.0
+1207	1366	exon
+			inference	alignment:Splign:2.1.0
+1367	1403	exon
+			inference	alignment:Splign:2.1.0
+1404	1540	exon
+			inference	alignment:Splign:2.1.0
+1541	1658	exon
+			inference	alignment:Splign:2.1.0
+1659	1743	exon
+			inference	alignment:Splign:2.1.0
+1744	1920	exon
+			inference	alignment:Splign:2.1.0
+1921	1967	exon
+			inference	alignment:Splign:2.1.0
+1968	2086	exon
+			inference	alignment:Splign:2.1.0
+2087	2218	exon
+			inference	alignment:Splign:2.1.0
+2219	2353	exon
+			inference	alignment:Splign:2.1.0
+2354	6459	exon
+			inference	alignment:Splign:2.1.0
+2575	2580	regulatory
+			note	hexamer: AATGAA
+			regulatory_class	polyA_signal_sequence
+2603	2603	polyA_site
+			note	major polyA site
+2607	2612	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+2642	2642	polyA_site
+			note	major polyA site
+3088	3093	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+3112	3112	polyA_site
+			note	major polyA site
+3241	3246	regulatory
+			note	hexamer: AATACA
+			regulatory_class	polyA_signal_sequence
+3264	3264	polyA_site
+4767	4772	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+4794	4794	polyA_site
+6330	6335	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+6355	6355	polyA_site
+6437	6442	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+6459	6459	polyA_site
+

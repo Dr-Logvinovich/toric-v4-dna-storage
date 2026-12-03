@@ -1,0 +1,37 @@
+>Feature ref|NM_006009.4|
+1	1672	gene
+			gene	TUBA1A
+			gene_syn	B-ALPHA-1
+			gene_syn	CDCBM16
+			gene_syn	LIS3
+			gene_syn	TUBA3
+			gene_desc	tubulin alpha 1a
+			db_xref	GeneID:7846
+			db_xref	HGNC:HGNC:20766
+			db_xref	MIM:602529
+1	104	exon
+			inference	alignment:Splign:2.1.0
+39	41	misc_feature
+			note	upstream in-frame stop codon
+102	1457	CDS
+			product	tubulin alpha-1A chain isoform 1
+			product	hum-a-tub1
+			product	hum-a-tub2
+			product	tubulin, alpha, brain-specific
+			product	tubulin B-alpha-1
+			product	tubulin alpha-3 chain
+			protein_id	ref|NP_006000.2|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS8781.1
+105	327	exon
+			inference	alignment:Splign:2.1.0
+328	476	exon
+			inference	alignment:Splign:2.1.0
+477	1672	exon
+			inference	alignment:Splign:2.1.0
+1646	1651	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+1672	1672	polyA_site
+			note	major polyA site
+

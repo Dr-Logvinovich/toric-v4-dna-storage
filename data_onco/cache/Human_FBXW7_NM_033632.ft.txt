@@ -1,0 +1,60 @@
+>Feature ref|NM_033632.3|
+1	3927	gene
+			gene	FBXW7
+			gene_syn	AGO
+			gene_syn	CDC4
+			gene_syn	DEDHIL
+			gene_syn	FBW6
+			gene_syn	FBW7
+			gene_syn	FBX30
+			gene_syn	FBXW6
+			gene_syn	hAgo
+			gene_syn	hCdc4
+			gene_syn	SEL-10
+			gene_syn	SEL10
+			gene_desc	F-box and WD repeat domain containing 7
+			db_xref	GeneID:55294
+			db_xref	HGNC:HGNC:16712
+			db_xref	MIM:606278
+1	93	exon
+			inference	alignment:Splign:2.1.0
+94	663	exon
+			inference	alignment:Splign:2.1.0
+163	2286	CDS
+			product	F-box/WD repeat-containing protein 7 isoform 1
+			product	F-box protein SEL-10
+			product	archipelago
+			product	homolog of C elegans sel-10
+			product	F-box protein FBW7
+			product	F-box and WD repeat domain containing 7, E3 ubiquitin protein ligase
+			product	F-box and WD-40 domain protein 7 (archipelago homolog, Drosophila)
+			product	F-box protein FBX30
+			protein_id	ref|NP_361014.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS3777.1
+664	746	exon
+			inference	alignment:Splign:2.1.0
+747	888	exon
+			inference	alignment:Splign:2.1.0
+889	1023	exon
+			inference	alignment:Splign:2.1.0
+1024	1147	exon
+			inference	alignment:Splign:2.1.0
+1148	1284	exon
+			inference	alignment:Splign:2.1.0
+1285	1398	exon
+			inference	alignment:Splign:2.1.0
+1399	1580	exon
+			inference	alignment:Splign:2.1.0
+1581	1806	exon
+			inference	alignment:Splign:2.1.0
+1807	2017	exon
+			inference	alignment:Splign:2.1.0
+2018	3909	exon
+			inference	alignment:Splign:2.1.0
+3886	3891	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+3909	3909	polyA_site
+			note	major polyA site
+

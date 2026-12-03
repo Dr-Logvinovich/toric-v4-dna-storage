@@ -1,0 +1,60 @@
+>Feature ref|NM_000291.4|
+1	4812	gene
+			gene	PGK1
+			gene_syn	HEL-S-68p
+			gene_syn	MIG10
+			gene_syn	PGKA
+			gene_desc	phosphoglycerate kinase 1
+			db_xref	GeneID:5230
+			db_xref	HGNC:HGNC:8896
+			db_xref	MIM:311800
+1	158	exon
+			inference	alignment:Splign:2.1.0
+94	1347	CDS
+			product	phosphoglycerate kinase 1
+			product	primer recognition protein 2
+			product	cell migration-inducing gene 10 protein
+			product	PRP 2
+			product	epididymis secretory sperm binding protein Li 68p
+			EC_number	2.7.2.3
+			EC_number	2.7.11.1
+			protein_id	ref|NP_000282.1|
+			db_xref	CCDS:CCDS14438.1
+159	209	exon
+			inference	alignment:Splign:2.1.0
+210	365	exon
+			inference	alignment:Splign:2.1.0
+366	510	exon
+			inference	alignment:Splign:2.1.0
+511	614	exon
+			inference	alignment:Splign:2.1.0
+615	734	exon
+			inference	alignment:Splign:2.1.0
+735	849	exon
+			inference	alignment:Splign:2.1.0
+850	1029	exon
+			inference	alignment:Splign:2.1.0
+1030	1207	exon
+			inference	alignment:Splign:2.1.0
+1208	1306	exon
+			inference	alignment:Splign:2.1.0
+1307	4812	exon
+			inference	alignment:Splign:2.1.0
+1765	1770	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+1790	1790	polyA_site
+			note	major polyA site
+2326	2331	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+2348	2348	polyA_site
+2446	2451	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+2466	2466	polyA_site
+4792	4797	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+4812	4812	polyA_site
+

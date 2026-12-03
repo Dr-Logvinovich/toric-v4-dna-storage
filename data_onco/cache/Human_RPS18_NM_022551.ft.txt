@@ -1,0 +1,41 @@
+>Feature ref|NM_022551.3|
+1	549	gene
+			gene	RPS18
+			gene_syn	D6S218E
+			gene_syn	HKE3
+			gene_syn	KE-3
+			gene_syn	KE3
+			gene_syn	S18
+			gene_syn	uS13
+			gene_desc	ribosomal protein S18
+			db_xref	GeneID:6222
+			db_xref	HGNC:HGNC:10401
+			db_xref	MIM:180473
+1	48	exon
+			inference	alignment:Splign:2.1.0
+1	1	misc_feature
+			note	5'-most of multiple alternative transcription initiation sites
+3	3	misc_feature
+			note	predominant transcription initiation site
+46	504	CDS
+			product	small ribosomal subunit protein uS13
+			product	40S ribosomal protein S18
+			product	rhabdomyosarcoma antigen MU-RMS-40.21
+			protein_id	ref|NP_072045.1|
+			db_xref	CCDS:CCDS4771.1
+49	147	exon
+			inference	alignment:Splign:2.1.0
+148	234	exon
+			inference	alignment:Splign:2.1.0
+235	336	exon
+			inference	alignment:Splign:2.1.0
+337	428	exon
+			inference	alignment:Splign:2.1.0
+429	549	exon
+			inference	alignment:Splign:2.1.0
+525	530	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+549	549	polyA_site
+			note	major polyA site
+

@@ -1,0 +1,91 @@
+>Feature ref|NM_000937.5|
+1	6749	gene
+			gene	POLR2A
+			gene_syn	hRPB220
+			gene_syn	hsRPB1
+			gene_syn	NEDHIB
+			gene_syn	POLR2
+			gene_syn	POLRA
+			gene_syn	RPB1
+			gene_syn	RPBh1
+			gene_syn	RpIILS
+			gene_syn	RPO2
+			gene_syn	RPOL2
+			gene_desc	RNA polymerase II subunit A
+			db_xref	GeneID:5430
+			db_xref	HGNC:HGNC:9187
+			db_xref	MIM:180660
+1	492	exon
+			inference	alignment:Splign:2.1.0
+364	366	misc_feature
+			note	upstream in-frame stop codon
+400	6312	CDS
+			product	DNA-directed RNA polymerase II subunit RPB1
+			product	3'-5' exoribonuclease
+			product	RNA-directed RNA polymerase II subunit RPB1
+			product	DNA-directed RNA polymerase II subunit A
+			product	DNA-directed RNA polymerase II largest subunit, RNA polymerase II 220 kd subunit
+			product	RNA polymerase II subunit B1
+			product	DNA-directed RNA polymerase III largest subunit
+			product	polymerase (RNA) II (DNA directed) polypeptide A, 220kDa
+			product	polymerase (RNA) II subunit A
+			EC_number	2.7.7.6
+			EC_number	2.7.7.48
+			protein_id	ref|NP_000928.1|
+493	625	exon
+			inference	alignment:Splign:2.1.0
+626	762	exon
+			inference	alignment:Splign:2.1.0
+763	936	exon
+			inference	alignment:Splign:2.1.0
+937	1218	exon
+			inference	alignment:Splign:2.1.0
+1219	1380	exon
+			inference	alignment:Splign:2.1.0
+1381	1601	exon
+			inference	alignment:Splign:2.1.0
+1602	1734	exon
+			inference	alignment:Splign:2.1.0
+1735	1859	exon
+			inference	alignment:Splign:2.1.0
+1860	2070	exon
+			inference	alignment:Splign:2.1.0
+2071	2280	exon
+			inference	alignment:Splign:2.1.0
+2281	2449	exon
+			inference	alignment:Splign:2.1.0
+2450	2544	exon
+			inference	alignment:Splign:2.1.0
+2545	2748	exon
+			inference	alignment:Splign:2.1.0
+2749	2971	exon
+			inference	alignment:Splign:2.1.0
+2972	3155	exon
+			inference	alignment:Splign:2.1.0
+3156	3327	exon
+			inference	alignment:Splign:2.1.0
+3328	3433	exon
+			inference	alignment:Splign:2.1.0
+3434	3639	exon
+			inference	alignment:Splign:2.1.0
+3640	3864	exon
+			inference	alignment:Splign:2.1.0
+3865	4111	exon
+			inference	alignment:Splign:2.1.0
+4112	4212	exon
+			inference	alignment:Splign:2.1.0
+4213	4317	exon
+			inference	alignment:Splign:2.1.0
+4318	4500	exon
+			inference	alignment:Splign:2.1.0
+4501	4704	exon
+			inference	alignment:Splign:2.1.0
+4705	4891	exon
+			inference	alignment:Splign:2.1.0
+4892	5005	exon
+			inference	alignment:Splign:2.1.0
+5006	5155	exon
+			inference	alignment:Splign:2.1.0
+5156	6749	exon
+			inference	alignment:Splign:2.1.0
+

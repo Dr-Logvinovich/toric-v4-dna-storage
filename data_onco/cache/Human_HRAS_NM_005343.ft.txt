@@ -1,0 +1,53 @@
+>Feature ref|NM_005343.4|
+1	1070	gene
+			gene	HRAS
+			gene_syn	C-BAS/HAS
+			gene_syn	C-H-RAS
+			gene_syn	C-HA-RAS1
+			gene_syn	CTLO
+			gene_syn	H-RASIDX
+			gene_syn	HAMSV
+			gene_syn	HRAS1
+			gene_syn	p21ras
+			gene_syn	RASH1
+			gene_desc	HRas proto-oncogene, GTPase
+			db_xref	GeneID:3265
+			db_xref	HGNC:HGNC:5173
+			db_xref	MIM:190020
+1	161	exon
+			inference	alignment:Splign:2.1.0
+162	325	exon
+			inference	alignment:Splign:2.1.0
+206	208	misc_feature
+			note	upstream in-frame stop codon
+215	784	CDS
+			product	GTPase HRas isoform 1
+			product	Ha-Ras1 proto-oncoprotein
+			product	Ras family small GTP binding protein H-Ras
+			product	Harvey rat sarcoma viral oncogene homolog
+			product	p19 H-RasIDX protein
+			product	transforming protein p21
+			product	GTPase HRas
+			product	GTP- and GDP-binding peptide B
+			product	transformation gene: oncogene HAMSV
+			product	c-has/bas p21 protein
+			product	v-Ha-ras Harvey rat sarcoma viral oncogene homolog
+			product	Harvey rat sarcoma viral oncoprotein
+			EC_number	3.6.5.2
+			protein_id	ref|NP_005334.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS7698.1
+326	504	exon
+			inference	alignment:Splign:2.1.0
+505	664	exon
+			inference	alignment:Splign:2.1.0
+665	789	exon
+			inference	alignment:Splign:2.1.0
+790	1070	exon
+			inference	alignment:Splign:2.1.0
+1048	1053	regulatory
+			note	hexamer: AGTAAA
+			regulatory_class	polyA_signal_sequence
+1070	1070	polyA_site
+			note	major polyA site
+

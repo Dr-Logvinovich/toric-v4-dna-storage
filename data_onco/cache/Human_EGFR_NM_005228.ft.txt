@@ -1,0 +1,101 @@
+>Feature ref|NM_005228.5|
+1	9905	gene
+			gene	EGFR
+			gene_syn	ERBB
+			gene_syn	ERBB1
+			gene_syn	ERRP
+			gene_syn	HER1
+			gene_syn	mENA
+			gene_syn	NISBD2
+			gene_syn	NNCIS
+			gene_syn	PIG61
+			gene_desc	epidermal growth factor receptor
+			db_xref	GeneID:1956
+			db_xref	HGNC:HGNC:3236
+			db_xref	MIM:131550
+1	349	exon
+			inference	alignment:Splign:2.1.0
+223	225	misc_feature
+			note	upstream in-frame stop codon
+262	3894	CDS
+			product	epidermal growth factor receptor isoform a precursor
+			product	avian erythroblastic leukemia viral (v-erb-b) oncogene homolog
+			product	cell proliferation-inducing protein 61
+			product	cell growth inhibiting protein 40
+			product	proto-oncogene c-ErbB-1
+			product	receptor tyrosine-protein kinase erbB-1
+			product	erb-b2 receptor tyrosine kinase 1
+			product	epidermal growth factor receptor tyrosine kinase domain
+			EC_number	2.7.10.1
+			protein_id	ref|NP_005219.2|
+			note	isoform a precursor is encoded by transcript variant 1
+			db_xref	CCDS:CCDS5514.1
+350	501	exon
+			inference	alignment:Splign:2.1.0
+502	685	exon
+			inference	alignment:Splign:2.1.0
+686	820	exon
+			inference	alignment:Splign:2.1.0
+821	889	exon
+			inference	alignment:Splign:2.1.0
+890	1008	exon
+			inference	alignment:Splign:2.1.0
+1009	1150	exon
+			inference	alignment:Splign:2.1.0
+1151	1267	exon
+			inference	alignment:Splign:2.1.0
+1268	1394	exon
+			inference	alignment:Splign:2.1.0
+1395	1468	exon
+			inference	alignment:Splign:2.1.0
+1469	1559	exon
+			inference	alignment:Splign:2.1.0
+1560	1759	exon
+			inference	alignment:Splign:2.1.0
+1760	1892	exon
+			inference	alignment:Splign:2.1.0
+1893	1983	exon
+			inference	alignment:Splign:2.1.0
+1984	2141	exon
+			inference	alignment:Splign:2.1.0
+2142	2180	exon
+			inference	alignment:Splign:2.1.0
+2181	2322	exon
+			inference	alignment:Splign:2.1.0
+2323	2445	exon
+			inference	alignment:Splign:2.1.0
+2446	2544	exon
+			inference	alignment:Splign:2.1.0
+2545	2730	exon
+			inference	alignment:Splign:2.1.0
+2731	2886	exon
+			inference	alignment:Splign:2.1.0
+2887	2962	exon
+			inference	alignment:Splign:2.1.0
+2963	3109	exon
+			inference	alignment:Splign:2.1.0
+3110	3207	exon
+			inference	alignment:Splign:2.1.0
+3208	3375	exon
+			inference	alignment:Splign:2.1.0
+3376	3423	exon
+			inference	alignment:Splign:2.1.0
+3424	3532	exon
+			inference	alignment:Splign:2.1.0
+3533	9905	exon
+			inference	alignment:Splign:2.1.0
+5589	5594	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+5615	5615	polyA_site
+			note	major polyA site
+9824	9829	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+9846	9846	polyA_site
+			note	major polyA site
+9883	9888	regulatory
+			note	hexamer: AATAAT
+			regulatory_class	polyA_signal_sequence
+9905	9905	polyA_site
+

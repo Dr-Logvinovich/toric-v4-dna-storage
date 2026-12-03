@@ -1,0 +1,46 @@
+>Feature ref|NM_000967.4|
+1	1296	gene
+			gene	RPL3
+			gene_syn	ASC-1
+			gene_syn	L3
+			gene_syn	TARBP-B
+			gene_syn	uL3
+			gene_desc	ribosomal protein L3
+			db_xref	GeneID:6122
+			db_xref	HGNC:HGNC:10332
+			db_xref	MIM:604163
+1	29	exon
+			inference	alignment:Splign:2.1.0
+27	1238	CDS
+			product	large ribosomal subunit protein uL3 isoform a
+			product	60S ribosomal protein L3
+			product	HIV-1 TAR RNA-binding protein B
+			product	large ribosomal subunit protein uL3
+			EC_number	3.6.5.3
+			protein_id	ref|NP_000958.1|
+			note	isoform a is encoded by transcript variant 1
+			db_xref	CCDS:CCDS13988.1
+30	222	exon
+			inference	alignment:Splign:2.1.0
+223	391	exon
+			inference	alignment:Splign:2.1.0
+392	527	exon
+			inference	alignment:Splign:2.1.0
+528	714	exon
+			inference	alignment:Splign:2.1.0
+715	875	exon
+			inference	alignment:Splign:2.1.0
+876	977	exon
+			inference	alignment:Splign:2.1.0
+978	1073	exon
+			inference	alignment:Splign:2.1.0
+1074	1193	exon
+			inference	alignment:Splign:2.1.0
+1194	1296	exon
+			inference	alignment:Splign:2.1.0
+1273	1278	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+1296	1296	polyA_site
+			note	major polyA site
+

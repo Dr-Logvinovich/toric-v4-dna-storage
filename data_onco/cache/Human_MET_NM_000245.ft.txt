@@ -1,0 +1,76 @@
+>Feature ref|NM_000245.4|
+1	6822	gene
+			gene	MET
+			gene_syn	AUTS9
+			gene_syn	c-Met
+			gene_syn	DA11
+			gene_syn	DFNB97
+			gene_syn	HGFR
+			gene_syn	RCCP2
+			gene_desc	MET proto-oncogene, receptor tyrosine kinase
+			db_xref	GeneID:4233
+			db_xref	HGNC:HGNC:7029
+			db_xref	MIM:164860
+1	382	exon
+			inference	alignment:Splign:2.1.0
+295	297	misc_feature
+			note	upstream in-frame stop codon
+383	1596	exon
+			inference	alignment:Splign:2.1.0
+397	4569	CDS
+			product	hepatocyte growth factor receptor isoform b preproprotein
+			product	HGF receptor
+			product	scatter factor receptor
+			product	SF receptor
+			product	hepatocyte growth factor receptor
+			product	HGF/SF receptor
+			product	proto-oncogene c-Met
+			product	tyrosine-protein kinase Met
+			EC_number	2.7.10.1
+			protein_id	ref|NP_000236.2|
+			note	isoform b preproprotein is encoded by transcript variant 2
+			db_xref	CCDS:CCDS43636.1
+1597	1788	exon
+			inference	alignment:Splign:2.1.0
+1789	1923	exon
+			inference	alignment:Splign:2.1.0
+1924	2097	exon
+			inference	alignment:Splign:2.1.0
+2098	2258	exon
+			inference	alignment:Splign:2.1.0
+2259	2361	exon
+			inference	alignment:Splign:2.1.0
+2362	2498	exon
+			inference	alignment:Splign:2.1.0
+2499	2660	exon
+			inference	alignment:Splign:2.1.0
+2661	2760	exon
+			inference	alignment:Splign:2.1.0
+2761	2979	exon
+			inference	alignment:Splign:2.1.0
+2980	3126	exon
+			inference	alignment:Splign:2.1.0
+3127	3283	exon
+			inference	alignment:Splign:2.1.0
+3284	3424	exon
+			inference	alignment:Splign:2.1.0
+3425	3655	exon
+			inference	alignment:Splign:2.1.0
+3656	3736	exon
+			inference	alignment:Splign:2.1.0
+3737	3918	exon
+			inference	alignment:Splign:2.1.0
+3919	4028	exon
+			inference	alignment:Splign:2.1.0
+4029	4194	exon
+			inference	alignment:Splign:2.1.0
+4195	4331	exon
+			inference	alignment:Splign:2.1.0
+4332	6822	exon
+			inference	alignment:Splign:2.1.0
+6803	6808	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+6822	6822	polyA_site
+			note	major polyA site
+

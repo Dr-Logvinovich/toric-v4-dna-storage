@@ -1,0 +1,76 @@
+>Feature ref|NM_005348.4|
+1	3228	gene
+			gene	HSP90AA1
+			gene_syn	EL52
+			gene_syn	HEL-S-65p
+			gene_syn	Hsp103
+			gene_syn	HSP86
+			gene_syn	Hsp89
+			gene_syn	HSP89A
+			gene_syn	Hsp90
+			gene_syn	HSP90A
+			gene_syn	HSP90N
+			gene_syn	HSPC1
+			gene_syn	HSPCA
+			gene_syn	HSPCAL1
+			gene_syn	HSPCAL4
+			gene_syn	HSPN
+			gene_syn	LAP-2
+			gene_syn	LAP2
+			gene_desc	heat shock protein 90 alpha family class A member 1
+			db_xref	GeneID:3320
+			db_xref	HGNC:HGNC:5253
+			db_xref	MIM:140571
+1	59	exon
+			inference	alignment:Splign:2.1.0
+60	2258	CDS
+			product	heat shock protein HSP 90-alpha isoform 2
+			product	heat shock 90kD protein 1, alpha
+			product	heat shock 90kDa protein 1, alpha
+			product	heat shock protein HSP 90-alpha
+			product	heat shock 90kD protein 1, alpha-like 4
+			product	heat shock 90kD protein, alpha-like 4
+			product	HSP 86
+			product	heat shock 86 kDa
+			product	renal carcinoma antigen NY-REN-38
+			product	epididymis luminal secretory protein 52
+			product	LPS-associated protein 2
+			product	lipopolysaccharide-associated protein 2
+			product	epididymis secretory sperm binding protein Li 65p
+			product	heat shock protein 90kDa alpha (cytosolic), class A member 1
+			product	heat shock protein 90kDa alpha family class A member 1
+			product	heat shock protein family C member 1
+			EC_number	3.6.4.10
+			protein_id	ref|NP_005339.3|
+			note	isoform 2 is encoded by transcript variant 2
+			db_xref	CCDS:CCDS9967.1
+60	221	exon
+			inference	alignment:Splign:2.1.0
+222	588	exon
+			inference	alignment:Splign:2.1.0
+589	722	exon
+			inference	alignment:Splign:2.1.0
+723	1040	exon
+			inference	alignment:Splign:2.1.0
+1041	1206	exon
+			inference	alignment:Splign:2.1.0
+1207	1397	exon
+			inference	alignment:Splign:2.1.0
+1398	1545	exon
+			inference	alignment:Splign:2.1.0
+1546	1814	exon
+			inference	alignment:Splign:2.1.0
+1815	2148	exon
+			inference	alignment:Splign:2.1.0
+2149	3228	exon
+			inference	alignment:Splign:2.1.0
+2903	2908	regulatory
+			note	hexamer: AATACA
+			regulatory_class	polyA_signal_sequence
+2922	2922	polyA_site
+			note	major polyA site
+3205	3210	regulatory
+			note	hexamer: AATACA
+			regulatory_class	polyA_signal_sequence
+3228	3228	polyA_site
+

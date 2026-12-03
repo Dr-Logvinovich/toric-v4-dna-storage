@@ -1,0 +1,69 @@
+>Feature ref|NM_004985.5|
+1	5306	gene
+			gene	KRAS
+			gene_syn	'C-K-RAS
+			gene_syn	C-K-RAS
+			gene_syn	c-Ki-ras
+			gene_syn	c-Ki-ras2
+			gene_syn	CFC2
+			gene_syn	K-Ras
+			gene_syn	K-Ras 2
+			gene_syn	K-RAS2A
+			gene_syn	K-RAS2B
+			gene_syn	K-RAS4A
+			gene_syn	K-RAS4B
+			gene_syn	KI-RAS
+			gene_syn	KRAS1
+			gene_syn	KRAS2
+			gene_syn	NS
+			gene_syn	NS3
+			gene_syn	OES
+			gene_syn	RALD
+			gene_syn	RALD2
+			gene_syn	RASK2
+			gene_desc	KRas proto-oncogene, GTPase
+			db_xref	GeneID:3845
+			db_xref	HGNC:HGNC:6407
+			db_xref	MIM:190070
+1	179	exon
+			inference	alignment:Splign:2.1.0
+128	130	misc_feature
+			note	upstream in-frame stop codon
+180	301	exon
+			inference	alignment:Splign:2.1.0
+191	757	CDS
+			product	GTPase KRas isoform b
+			product	v-Ki-ras2 Kirsten rat sarcoma 2 viral oncogene homolog
+			product	transforming protein p21
+			product	c-Kirsten-ras protein
+			product	K-ras p21 protein
+			product	oncogene KRAS2
+			product	PR310 c-K-ras oncogene
+			product	cellular c-Ki-ras2 proto-oncogene
+			product	Kirsten rat sarcoma viral proto-oncogene
+			product	GTPase KRas
+			product	KRAS-ENOPH fusion
+			product	Kras-Enoph1 fusion protein
+			product	Kirsten rat sarcoma viral oncogene homolog
+			product	cellular transforming proto-oncogene
+			product	proto-oncogene GTPase
+			EC_number	3.6.5.2
+			protein_id	ref|NP_004976.2|
+			note	isoform b is encoded by transcript variant b
+			db_xref	CCDS:CCDS8702.1
+302	480	exon
+			inference	alignment:Splign:2.1.0
+481	640	exon
+			inference	alignment:Splign:2.1.0
+641	5306	exon
+			inference	alignment:Splign:2.1.0
+3595	3600	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+3621	3621	polyA_site
+5286	5291	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+5306	5306	polyA_site
+			note	major polyA site
+

@@ -1,0 +1,86 @@
+>Feature ref|NM_004304.5|
+1	6240	gene
+			gene	ALK
+			gene_syn	ALK1
+			gene_syn	CD246
+			gene_syn	NBLST3
+			gene_desc	ALK receptor tyrosine kinase
+			db_xref	GeneID:238
+			db_xref	HGNC:HGNC:427
+			db_xref	MIM:105590
+1	1594	exon
+			inference	alignment:Splign:2.1.0
+907	909	misc_feature
+			note	upstream in-frame stop codon
+928	5790	CDS
+			product	ALK tyrosine kinase receptor isoform 1 precursor
+			product	CD246 antigen
+			product	ALK tyrosine kinase receptor
+			product	mutant anaplastic lymphoma kinase
+			product	anaplastic lymphoma receptor tyrosine kinase
+			EC_number	2.7.10.1
+			protein_id	ref|NP_004295.2|
+			note	isoform 1 precursor is encoded by transcript variant 1
+			db_xref	CCDS:CCDS33172.1
+1595	1714	exon
+			inference	alignment:Splign:2.1.0
+1715	1879	exon
+			inference	alignment:Splign:2.1.0
+1880	2081	exon
+			inference	alignment:Splign:2.1.0
+2082	2209	exon
+			inference	alignment:Splign:2.1.0
+2210	2341	exon
+			inference	alignment:Splign:2.1.0
+2342	2473	exon
+			inference	alignment:Splign:2.1.0
+2474	2574	exon
+			inference	alignment:Splign:2.1.0
+2575	2744	exon
+			inference	alignment:Splign:2.1.0
+2745	2839	exon
+			inference	alignment:Splign:2.1.0
+2840	2968	exon
+			inference	alignment:Splign:2.1.0
+2969	3131	exon
+			inference	alignment:Splign:2.1.0
+3132	3282	exon
+			inference	alignment:Splign:2.1.0
+3283	3414	exon
+			inference	alignment:Splign:2.1.0
+3415	3559	exon
+			inference	alignment:Splign:2.1.0
+3560	3742	exon
+			inference	alignment:Splign:2.1.0
+3743	3841	exon
+			inference	alignment:Splign:2.1.0
+3842	3994	exon
+			inference	alignment:Splign:2.1.0
+3995	4099	exon
+			inference	alignment:Splign:2.1.0
+4100	4286	exon
+			inference	alignment:Splign:2.1.0
+4287	4377	exon
+			inference	alignment:Splign:2.1.0
+4378	4442	exon
+			inference	alignment:Splign:2.1.0
+4443	4572	exon
+			inference	alignment:Splign:2.1.0
+4573	4670	exon
+			inference	alignment:Splign:2.1.0
+4671	4763	exon
+			inference	alignment:Splign:2.1.0
+4764	4865	exon
+			inference	alignment:Splign:2.1.0
+4866	5000	exon
+			inference	alignment:Splign:2.1.0
+5001	5091	exon
+			inference	alignment:Splign:2.1.0
+5092	6240	exon
+			inference	alignment:Splign:2.1.0
+6214	6219	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+6240	6240	polyA_site
+			note	major polyA site
+

@@ -1,0 +1,50 @@
+>Feature ref|NM_001686.4|
+1	1759	gene
+			gene	ATP5F1B
+			gene_syn	ATP5B
+			gene_syn	ATPMB
+			gene_syn	ATPSB
+			gene_syn	DYT38
+			gene_syn	HEL-S-271
+			gene_syn	HUMOP2
+			gene_desc	ATP synthase F1 subunit beta
+			db_xref	GeneID:506
+			db_xref	HGNC:HGNC:830
+			db_xref	MIM:102910
+1	148	exon
+			inference	alignment:Splign:2.1.0
+22	1611	CDS
+			product	ATP synthase F(1) complex subunit beta, mitochondrial precursor
+			product	mitochondrial ATP synthetase, beta subunit
+			product	ATP synthase subunit beta, mitochondrial
+			product	epididymis secretory protein Li 271
+			product	mitochondrial ATP synthase beta subunit
+			product	ATP synthase F(1) complex subunit beta, mitochondrial
+			product	ATP synthase, H+ transporting, mitochondrial F1 complex, beta polypeptide
+			EC_number	7.1.2.2
+			protein_id	ref|NP_001677.2|
+			db_xref	CCDS:CCDS8924.1
+149	331	exon
+			inference	alignment:Splign:2.1.0
+332	506	exon
+			inference	alignment:Splign:2.1.0
+507	628	exon
+			inference	alignment:Splign:2.1.0
+629	813	exon
+			inference	alignment:Splign:2.1.0
+814	972	exon
+			inference	alignment:Splign:2.1.0
+973	1095	exon
+			inference	alignment:Splign:2.1.0
+1096	1308	exon
+			inference	alignment:Splign:2.1.0
+1309	1510	exon
+			inference	alignment:Splign:2.1.0
+1511	1759	exon
+			inference	alignment:Splign:2.1.0
+1737	1742	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+1759	1759	polyA_site
+			note	major polyA site
+

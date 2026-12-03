@@ -1,0 +1,107 @@
+>Feature ref|NM_004448.4|
+1	4557	gene
+			gene	ERBB2
+			gene_syn	c-ERB-2
+			gene_syn	c-ERB2
+			gene_syn	CD340
+			gene_syn	HER-2
+			gene_syn	HER-2/neu
+			gene_syn	HER2
+			gene_syn	MLN 19
+			gene_syn	MLN-19
+			gene_syn	NEU
+			gene_syn	NGL
+			gene_syn	p185(erbB2)
+			gene_syn	TKR1
+			gene_syn	VSCN2
+			gene_desc	erb-b2 receptor tyrosine kinase 2
+			db_xref	GeneID:2064
+			db_xref	HGNC:HGNC:3430
+			db_xref	MIM:164870
+1	248	exon
+			inference	alignment:Splign:2.1.0
+150	170	regulatory
+			note	this uORF is predicted to encode a 6 aa peptide (PMID:10446211)
+			experiment	DESCRIPTION:regulatory uORF[PMID:10446211]
+			regulatory_class	uORF
+176	3943	CDS
+			product	receptor tyrosine-protein kinase erbB-2 isoform a precursor
+			product	herstatin
+			product	receptor tyrosine-protein kinase erbB-2
+			product	neuroblastoma/glioblastoma derived oncogene homolog
+			product	c-erb B2/neu protein
+			product	proto-oncogene Neu
+			product	proto-oncogene c-ErbB-2
+			product	metastatic lymph node gene 19 protein
+			product	tyrosine kinase-type cell surface receptor HER2
+			product	v-erb-b2 avian erythroblastic leukemia viral oncogene homolog 2
+			product	v-erb-b2 erythroblastic leukemia viral oncogene homolog 2, neuro/glioblastoma derived oncogene homolog
+			product	neuro/glioblastoma derived oncogene homolog
+			product	v-erb-b2 avian erythroblastic leukemia viral oncoprotein 2
+			product	human epidermal growth factor receptor 2
+			EC_number	2.7.10.1
+			protein_id	ref|NP_004439.2|
+			note	isoform a precursor is encoded by transcript variant 1
+			db_xref	CCDS:CCDS32642.1
+249	400	exon
+			inference	alignment:Splign:2.1.0
+401	614	exon
+			inference	alignment:Splign:2.1.0
+615	749	exon
+			inference	alignment:Splign:2.1.0
+750	818	exon
+			inference	alignment:Splign:2.1.0
+819	934	exon
+			inference	alignment:Splign:2.1.0
+935	1076	exon
+			inference	alignment:Splign:2.1.0
+1077	1196	exon
+			inference	alignment:Splign:2.1.0
+1197	1323	exon
+			inference	alignment:Splign:2.1.0
+1324	1397	exon
+			inference	alignment:Splign:2.1.0
+1398	1488	exon
+			inference	alignment:Splign:2.1.0
+1489	1688	exon
+			inference	alignment:Splign:2.1.0
+1689	1821	exon
+			inference	alignment:Splign:2.1.0
+1822	1912	exon
+			inference	alignment:Splign:2.1.0
+1913	2073	exon
+			inference	alignment:Splign:2.1.0
+2074	2121	exon
+			inference	alignment:Splign:2.1.0
+2122	2260	exon
+			inference	alignment:Splign:2.1.0
+2261	2383	exon
+			inference	alignment:Splign:2.1.0
+2384	2482	exon
+			inference	alignment:Splign:2.1.0
+2483	2668	exon
+			inference	alignment:Splign:2.1.0
+2669	2824	exon
+			inference	alignment:Splign:2.1.0
+2825	2900	exon
+			inference	alignment:Splign:2.1.0
+2901	3047	exon
+			inference	alignment:Splign:2.1.0
+3048	3145	exon
+			inference	alignment:Splign:2.1.0
+3146	3334	exon
+			inference	alignment:Splign:2.1.0
+3335	3587	exon
+			inference	alignment:Splign:2.1.0
+3588	4557	exon
+			inference	alignment:Splign:2.1.0
+4456	4461	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+4476	4476	polyA_site
+			note	major polyA site
+4540	4545	regulatory
+			note	hexamer: AATATA
+			regulatory_class	polyA_signal_sequence
+4557	4557	polyA_site
+

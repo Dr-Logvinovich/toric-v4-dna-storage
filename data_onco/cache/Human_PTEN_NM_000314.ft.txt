@@ -1,0 +1,84 @@
+>Feature ref|NM_000314.8|
+1	8515	gene
+			gene	PTEN
+			gene_syn	10q23del
+			gene_syn	BZS
+			gene_syn	CWS1
+			gene_syn	DEC
+			gene_syn	GLM2
+			gene_syn	MHAM
+			gene_syn	MMAC1
+			gene_syn	PTEN1
+			gene_syn	PTENbeta
+			gene_syn	PTENgama
+			gene_syn	TEP1
+			gene_desc	phosphatase and tensin homolog
+			db_xref	GeneID:5728
+			db_xref	HGNC:HGNC:9588
+			db_xref	MIM:601728
+1	924	exon
+			inference	alignment:Splign:2.1.0
+39	41	misc_feature
+			note	upstream in-frame stop codon
+846	2057	CDS
+			product	phosphatidylinositol 3,4,5-trisphosphate 3-phosphatase and dual-specificity protein phosphatase PTEN isoform PTEN
+			product	phosphatidylinositol-3,4,5-trisphosphate 3-phosphatase and dual-specificity protein phosphatase PTEN
+			product	mitochondrial PTENalpha
+			product	MMAC1 phosphatase and tensin homolog deleted on chromosome 10
+			product	mutated in multiple advanced cancers 1
+			product	phosphatase and tensin-like protein
+			product	PTENepsilon
+			product	PTEN variant PTEN-K267Rfs*9
+			product	PTEN variant PTEN-R234Afs*11
+			product	inositol polyphosphate 3-phosphatase
+			product	mitochondrial phosphatase and tensin protein alpha
+			product	protein tyrosine phosphatase
+			product	PTEN variant PTEN-L247*
+			EC_number	3.1.3.67
+			EC_number	3.1.3.16
+			EC_number	3.1.3.48
+			protein_id	ref|NP_000305.3|
+			note	isoform PTEN is encoded by transcript variant 1
+			db_xref	CCDS:CCDS31238.1
+925	1009	exon
+			inference	alignment:Splign:2.1.0
+1010	1054	exon
+			inference	alignment:Splign:2.1.0
+1055	1098	exon
+			inference	alignment:Splign:2.1.0
+1099	1337	exon
+			inference	alignment:Splign:2.1.0
+1338	1479	exon
+			inference	alignment:Splign:2.1.0
+1480	1646	exon
+			inference	alignment:Splign:2.1.0
+1647	1871	exon
+			inference	alignment:Splign:2.1.0
+1872	8515	exon
+			inference	alignment:Splign:2.1.0
+2093	2098	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+2115	2115	polyA_site
+			note	major polyA site
+2937	2942	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+2961	2961	polyA_site
+5319	5324	regulatory
+			note	hexamer: TATAAA
+			regulatory_class	polyA_signal_sequence
+5340	5340	polyA_site
+8107	8112	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+8129	8129	polyA_site
+8382	8387	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+8407	8407	polyA_site
+8490	8495	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+8515	8515	polyA_site
+

@@ -1,0 +1,61 @@
+>Feature ref|NM_005566.4|
+1	2241	gene
+			gene	LDHA
+			gene_syn	GSD11
+			gene_syn	HEL-S-133P
+			gene_syn	LDHM
+			gene_syn	PIG19
+			gene_desc	lactate dehydrogenase A
+			db_xref	GeneID:3939
+			db_xref	HGNC:HGNC:6535
+			db_xref	MIM:150000
+1	74	exon
+			inference	alignment:Splign:2.1.0
+75	224	exon
+			inference	alignment:Splign:2.1.0
+99	1097	CDS
+			product	L-lactate dehydrogenase A chain isoform 1
+			product	L-lactate dehydrogenase A chain
+			product	lactate dehydrogenase M
+			product	LDH muscle subunit
+			product	renal carcinoma antigen NY-REN-59
+			product	proliferation-inducing gene 19
+			product	LDH-A
+			product	LDH-M
+			product	cell proliferation-inducing gene 19 protein
+			product	epididymis secretory sperm binding protein Li 133P
+			product	2-oxoglutarate reductase LDHA
+			EC_number	1.1.1.27
+			protein_id	ref|NP_005557.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS7839.1
+225	342	exon
+			inference	alignment:Splign:2.1.0
+343	516	exon
+			inference	alignment:Splign:2.1.0
+517	690	exon
+			inference	alignment:Splign:2.1.0
+691	808	exon
+			inference	alignment:Splign:2.1.0
+809	932	exon
+			inference	alignment:Splign:2.1.0
+933	2241	exon
+			inference	alignment:Splign:2.1.0
+1645	1650	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+1663	1663	polyA_site
+			note	major polyA site
+2011	2016	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+2031	2031	polyA_site
+2171	2176	regulatory
+			note	hexamer: AACAAG
+			regulatory_class	polyA_signal_sequence
+2195	2195	polyA_site
+2223	2228	regulatory
+			note	hexamer: AATACA
+			regulatory_class	polyA_signal_sequence
+2241	2241	polyA_site
+

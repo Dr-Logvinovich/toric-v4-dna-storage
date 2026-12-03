@@ -1,0 +1,32 @@
+>Feature ref|NM_000551.4|
+1	4414	gene
+			gene	VHL
+			gene_syn	HRCA1
+			gene_syn	pVHL
+			gene_syn	RCA1
+			gene_syn	VHL1
+			gene_desc	von Hippel-Lindau tumor suppressor
+			db_xref	GeneID:7428
+			db_xref	HGNC:HGNC:12687
+			db_xref	MIM:608537
+1	410	exon
+			inference	alignment:Splign:2.1.0
+71	712	CDS
+			product	von Hippel-Lindau disease tumor suppressor isoform 1
+			product	elongin binding protein
+			product	von Hippel-Lindau disease tumor suppressor
+			product	protein G7
+			product	von Hippel-Lindau tumor suppressor, E3 ubiquitin protein ligase
+			protein_id	ref|NP_000542.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS2597.1
+411	533	exon
+			inference	alignment:Splign:2.1.0
+534	4414	exon
+			inference	alignment:Splign:2.1.0
+4390	4395	regulatory
+			note	hexamer: ATTAAA
+			regulatory_class	polyA_signal_sequence
+4414	4414	polyA_site
+			note	major polyA site
+

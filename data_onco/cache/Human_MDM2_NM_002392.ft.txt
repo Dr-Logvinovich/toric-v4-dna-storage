@@ -1,0 +1,71 @@
+>Feature ref|NM_002392.6|
+1	7490	gene
+			gene	MDM2
+			gene_syn	ACTFS
+			gene_syn	hdm2
+			gene_syn	HDMX
+			gene_syn	LSKB
+			gene_desc	MDM2 proto-oncogene
+			db_xref	GeneID:4193
+			db_xref	HGNC:HGNC:6973
+			db_xref	MIM:164785
+1	315	exon
+			inference	alignment:Splign:2.1.0
+15	15	misc_feature
+			note	transcription initiation site determined in PMID:9270029
+71	116	regulatory
+			note	this uORF is predicted to encode a 14 aa peptide (PMID:10523842, 12730202)
+			experiment	DESCRIPTION:regulatory uORF[PMID:10523842]
+			regulatory_class	uORF
+205	249	regulatory
+			note	this uORF is predicted to encode a 14 aa peptide (PMID:10523842, 12730202)
+			experiment	DESCRIPTION:regulatory uORF[PMID:10523842]
+			regulatory_class	uORF
+206	208	misc_feature
+			note	upstream in-frame stop codon
+302	1795	CDS
+			product	E3 ubiquitin-protein ligase Mdm2 isoform a
+			product	double minute 2, human homolog of; p53-binding protein
+			product	oncoprotein Mdm2
+			product	Mdm2, transformed 3T3 cell double minute 2, p53 binding protein
+			product	Mdm2, p53 E3 ubiquitin protein ligase homolog
+			product	MDM2 oncogene, E3 ubiquitin protein ligase
+			product	MDM2 proto-oncogene, E3 ubiquitin protein ligase
+			EC_number	2.3.2.27
+			protein_id	ref|NP_002383.2|
+			note	isoform a is encoded by transcript variant 1
+			db_xref	CCDS:CCDS8986.2
+316	400	exon
+			inference	alignment:Splign:2.1.0
+401	475	exon
+			inference	alignment:Splign:2.1.0
+476	609	exon
+			inference	alignment:Splign:2.1.0
+610	659	exon
+			inference	alignment:Splign:2.1.0
+660	727	exon
+			inference	alignment:Splign:2.1.0
+728	824	exon
+			inference	alignment:Splign:2.1.0
+825	985	exon
+			inference	alignment:Splign:2.1.0
+986	1141	exon
+			inference	alignment:Splign:2.1.0
+1142	1219	exon
+			inference	alignment:Splign:2.1.0
+1220	7490	exon
+			inference	alignment:Splign:2.1.0
+6109	6114	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+6141	6141	polyA_site
+			note	major polyA site
+6174	6179	regulatory
+			note	hexamer: AATAGA
+			regulatory_class	polyA_signal_sequence
+6213	6213	polyA_site
+7358	7363	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+7380	7380	polyA_site
+

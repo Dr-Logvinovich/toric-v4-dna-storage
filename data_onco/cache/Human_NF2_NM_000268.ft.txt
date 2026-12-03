@@ -1,0 +1,66 @@
+>Feature ref|NM_000268.4|
+1	5950	gene
+			gene	NF2
+			gene_syn	ACN
+			gene_syn	BANF
+			gene_syn	merlin-1
+			gene_syn	SCH
+			gene_syn	SWNV
+			gene_desc	NF2, moesin-ezrin-radixin like (MERLIN) tumor suppressor
+			db_xref	GeneID:4771
+			db_xref	HGNC:HGNC:7773
+			db_xref	MIM:607379
+1	480	exon
+			inference	alignment:Splign:2.1.0
+280	282	misc_feature
+			note	upstream in-frame stop codon
+367	2154	CDS
+			product	merlin isoform 1
+			product	moesin-ezrin-radixin like
+			product	neurofibromin 2 (bilateral acoustic neuroma)
+			product	schwannomin
+			product	moesin-ezrin-radizin-like protein
+			product	schwannomerlin
+			product	merlin
+			product	moesin-ezrin-radixin-like protein
+			product	neurofibromin-2
+			product	bilateral acoustic neurofibromatosis
+			protein_id	ref|NP_000259.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS13861.1
+481	606	exon
+			inference	alignment:Splign:2.1.0
+607	729	exon
+			inference	alignment:Splign:2.1.0
+730	813	exon
+			inference	alignment:Splign:2.1.0
+814	882	exon
+			inference	alignment:Splign:2.1.0
+883	965	exon
+			inference	alignment:Splign:2.1.0
+966	1041	exon
+			inference	alignment:Splign:2.1.0
+1042	1176	exon
+			inference	alignment:Splign:2.1.0
+1177	1251	exon
+			inference	alignment:Splign:2.1.0
+1252	1365	exon
+			inference	alignment:Splign:2.1.0
+1366	1488	exon
+			inference	alignment:Splign:2.1.0
+1489	1706	exon
+			inference	alignment:Splign:2.1.0
+1707	1812	exon
+			inference	alignment:Splign:2.1.0
+1813	1940	exon
+			inference	alignment:Splign:2.1.0
+1941	2103	exon
+			inference	alignment:Splign:2.1.0
+2104	5950	exon
+			inference	alignment:Splign:2.1.0
+5928	5933	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+5950	5950	polyA_site
+			note	major polyA site
+

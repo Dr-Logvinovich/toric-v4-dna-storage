@@ -1,0 +1,67 @@
+>Feature ref|NM_004168.4|
+1	2693	gene
+			gene	SDHA
+			gene_syn	CMD1GG
+			gene_syn	FP
+			gene_syn	MC2DN1
+			gene_syn	NDAXOA
+			gene_syn	PGL5
+			gene_syn	PPGL5
+			gene_syn	SDH1
+			gene_syn	SDH2
+			gene_syn	SDHF
+			gene_desc	succinate dehydrogenase complex flavoprotein subunit A
+			db_xref	GeneID:6389
+			db_xref	HGNC:HGNC:10680
+			db_xref	MIM:600857
+1	99	exon
+			inference	alignment:Splign:2.1.0
+37	2031	CDS
+			product	succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial isoform 1
+			product	succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial
+			product	flavoprotein subunit of complex II
+			product	succinate dehydrogenase complex, subunit A, flavoprotein (Fp)
+			product	malate dehydrogenase [quinone] flavoprotein subunit
+			EC_number	1.3.5.1
+			protein_id	ref|NP_004159.2|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS3853.1
+100	186	exon
+			inference	alignment:Splign:2.1.0
+187	348	exon
+			inference	alignment:Splign:2.1.0
+349	492	exon
+			inference	alignment:Splign:2.1.0
+493	657	exon
+			inference	alignment:Splign:2.1.0
+658	806	exon
+			inference	alignment:Splign:2.1.0
+807	931	exon
+			inference	alignment:Splign:2.1.0
+932	1100	exon
+			inference	alignment:Splign:2.1.0
+1101	1296	exon
+			inference	alignment:Splign:2.1.0
+1297	1468	exon
+			inference	alignment:Splign:2.1.0
+1469	1587	exon
+			inference	alignment:Splign:2.1.0
+1588	1699	exon
+			inference	alignment:Splign:2.1.0
+1700	1830	exon
+			inference	alignment:Splign:2.1.0
+1831	1944	exon
+			inference	alignment:Splign:2.1.0
+1945	2693	exon
+			inference	alignment:Splign:2.1.0
+2273	2278	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+2293	2293	polyA_site
+			note	major polyA site
+2673	2678	regulatory
+			note	hexamer: ATTATA
+			regulatory_class	polyA_signal_sequence
+2693	2693	polyA_site
+			note	major polyA site
+

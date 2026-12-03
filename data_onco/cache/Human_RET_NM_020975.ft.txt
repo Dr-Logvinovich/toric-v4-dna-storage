@@ -1,0 +1,76 @@
+>Feature ref|NM_020975.6|
+1	5617	gene
+			gene	RET
+			gene_syn	CDHF12
+			gene_syn	CDHR16
+			gene_syn	HSCR1
+			gene_syn	MEN2A
+			gene_syn	MEN2B
+			gene_syn	MTC1
+			gene_syn	PTC
+			gene_syn	RET-ELE1
+			gene_desc	ret proto-oncogene
+			db_xref	GeneID:5979
+			db_xref	HGNC:HGNC:9967
+			db_xref	MIM:164761
+1	263	exon
+			inference	alignment:Splign:2.1.0
+149	151	misc_feature
+			note	upstream in-frame stop codon
+191	3535	CDS
+			product	proto-oncogene tyrosine-protein kinase receptor Ret isoform a precursor
+			product	cadherin-related family member 16
+			product	RET receptor tyrosine kinase
+			product	ret proto-oncogene (multiple endocrine neoplasia and medullary thyroid carcinoma 1, Hirschsprung disease)
+			product	cadherin family member 12
+			product	proto-oncogene tyrosine-protein kinase receptor Ret
+			product	proto-oncogene c-Ret
+			product	rearranged during transfection
+			EC_number	2.7.10.1
+			protein_id	ref|NP_066124.1|
+			note	isoform a precursor is encoded by transcript variant 2
+			db_xref	CCDS:CCDS7200.1
+264	527	exon
+			inference	alignment:Splign:2.1.0
+528	815	exon
+			inference	alignment:Splign:2.1.0
+816	1057	exon
+			inference	alignment:Splign:2.1.0
+1058	1253	exon
+			inference	alignment:Splign:2.1.0
+1254	1453	exon
+			inference	alignment:Splign:2.1.0
+1454	1712	exon
+			inference	alignment:Splign:2.1.0
+1713	1838	exon
+			inference	alignment:Splign:2.1.0
+1839	1949	exon
+			inference	alignment:Splign:2.1.0
+1950	2069	exon
+			inference	alignment:Splign:2.1.0
+2070	2326	exon
+			inference	alignment:Splign:2.1.0
+2327	2474	exon
+			inference	alignment:Splign:2.1.0
+2475	2582	exon
+			inference	alignment:Splign:2.1.0
+2583	2797	exon
+			inference	alignment:Splign:2.1.0
+2798	2920	exon
+			inference	alignment:Splign:2.1.0
+2921	2991	exon
+			inference	alignment:Splign:2.1.0
+2992	3129	exon
+			inference	alignment:Splign:2.1.0
+3130	3229	exon
+			inference	alignment:Splign:2.1.0
+3230	3377	exon
+			inference	alignment:Splign:2.1.0
+3378	5617	exon
+			inference	alignment:Splign:2.1.0
+5596	5601	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+5617	5617	polyA_site
+			note	major polyA site
+

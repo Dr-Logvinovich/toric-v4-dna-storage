@@ -1,0 +1,83 @@
+>Feature ref|NM_006015.6|
+1	8595	gene
+			gene	ARID1A
+			gene_syn	B120
+			gene_syn	BAF250
+			gene_syn	BAF250a
+			gene_syn	BM029
+			gene_syn	C1orf4
+			gene_syn	CSS2
+			gene_syn	ELD
+			gene_syn	hELD
+			gene_syn	hOSA1
+			gene_syn	MRD14
+			gene_syn	OSA1
+			gene_syn	P270
+			gene_syn	SMARCF1
+			gene_desc	AT-rich interaction domain 1A
+			db_xref	GeneID:8289
+			db_xref	HGNC:HGNC:11110
+			db_xref	MIM:603024
+1	1526	exon
+			inference	alignment:Splign:2.1.0
+150	152	misc_feature
+			note	upstream in-frame stop codon
+390	7247	CDS
+			product	AT-rich interactive domain-containing protein 1A isoform a
+			product	SWI/SNF complex protein p270
+			product	BRG1-associated factor 250a
+			product	chromatin remodeling factor p250
+			product	OSA1 nuclear protein
+			product	brain protein 120
+			product	osa homolog 1
+			product	SWI-like protein
+			product	ARID domain-containing protein 1A
+			product	SWI/SNF-related, matrix-associated, actin-dependent regulator of chromatin subfamily F member 1
+			product	AT rich interactive domain 1A (SWI-like)
+			protein_id	ref|NP_006006.3|
+			note	isoform a is encoded by transcript variant 1
+			db_xref	CCDS:CCDS285.1
+1527	1739	exon
+			inference	alignment:Splign:2.1.0
+1740	2192	exon
+			inference	alignment:Splign:2.1.0
+2193	2309	exon
+			inference	alignment:Splign:2.1.0
+2310	2550	exon
+			inference	alignment:Splign:2.1.0
+2551	2640	exon
+			inference	alignment:Splign:2.1.0
+2641	2808	exon
+			inference	alignment:Splign:2.1.0
+2809	3121	exon
+			inference	alignment:Splign:2.1.0
+3122	3267	exon
+			inference	alignment:Splign:2.1.0
+3268	3377	exon
+			inference	alignment:Splign:2.1.0
+3378	3587	exon
+			inference	alignment:Splign:2.1.0
+3588	3795	exon
+			inference	alignment:Splign:2.1.0
+3796	3928	exon
+			inference	alignment:Splign:2.1.0
+3929	4104	exon
+			inference	alignment:Splign:2.1.0
+4105	4255	exon
+			inference	alignment:Splign:2.1.0
+4256	4393	exon
+			inference	alignment:Splign:2.1.0
+4394	4490	exon
+			inference	alignment:Splign:2.1.0
+4491	5382	exon
+			inference	alignment:Splign:2.1.0
+5383	5513	exon
+			inference	alignment:Splign:2.1.0
+5514	8595	exon
+			inference	alignment:Splign:2.1.0
+8570	8575	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+8595	8595	polyA_site
+			note	major polyA site
+

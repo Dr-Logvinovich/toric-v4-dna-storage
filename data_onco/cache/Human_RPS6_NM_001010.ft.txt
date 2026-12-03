@@ -1,0 +1,40 @@
+>Feature ref|NM_001010.3|
+1	1369	gene
+			gene	RPS6
+			gene_syn	eS6
+			gene_syn	S6
+			gene_desc	ribosomal protein S6
+			db_xref	GeneID:6194
+			db_xref	HGNC:HGNC:10429
+			db_xref	MIM:180460
+1	47	exon
+			inference	alignment:Splign:2.1.0
+1	1	misc_feature
+			note	minor transcription initiation site
+			evidence	experimental
+42	791	CDS
+			product	small ribosomal subunit protein eS6
+			product	40S ribosomal protein S6
+			product	phosphoprotein NP33
+			protein_id	ref|NP_001001.2|
+			db_xref	CCDS:CCDS6492.1
+48	179	exon
+			inference	alignment:Splign:2.1.0
+180	390	exon
+			inference	alignment:Splign:2.1.0
+391	537	exon
+			inference	alignment:Splign:2.1.0
+538	695	exon
+			inference	alignment:Splign:2.1.0
+696	1369	exon
+			inference	alignment:Splign:2.1.0
+808	813	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+829	829	polyA_site
+			note	major polyA site
+1147	1152	regulatory
+			note	hexamer: AATACA
+			regulatory_class	polyA_signal_sequence
+1171	1171	polyA_site
+

@@ -1,0 +1,47 @@
+>Feature ref|NM_021130.5|
+1	2237	gene
+			gene	PPIA
+			gene_syn	CYPA
+			gene_syn	CYPH
+			gene_syn	HEL-S-69p
+			gene_desc	peptidylprolyl isomerase A
+			db_xref	GeneID:5478
+			db_xref	HGNC:HGNC:9253
+			db_xref	MIM:123840
+1	113	exon
+			inference	alignment:Splign:2.1.0
+45	542	CDS
+			product	peptidyl-prolyl cis-trans isomerase A isoform 1
+			product	peptidyl-prolyl cis-trans isomerase A
+			product	T cell cyclophilin
+			product	cyclosporin A-binding protein
+			product	PPIase A
+			product	rotamase A
+			product	peptidylprolyl isomerase A (cyclophilin A)
+			product	epididymis secretory sperm binding protein Li 69p
+			EC_number	5.2.1.8
+			protein_id	ref|NP_066953.1|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS5494.1
+114	144	exon
+			inference	alignment:Splign:2.1.0
+145	233	exon
+			inference	alignment:Splign:2.1.0
+234	406	exon
+			inference	alignment:Splign:2.1.0
+407	2237	exon
+			inference	alignment:Splign:2.1.0
+730	735	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+737	742	regulatory
+			note	hexamer: ACTAAA
+			regulatory_class	polyA_signal_sequence
+762	762	polyA_site
+			note	major polyA site
+767	767	polyA_site
+2212	2217	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+2237	2237	polyA_site
+

@@ -1,0 +1,95 @@
+>Feature ref|NM_000059.4|
+1	11954	gene
+			gene	BRCA2
+			gene_syn	BRCC2
+			gene_syn	BROVCA2
+			gene_syn	FACD
+			gene_syn	FAD
+			gene_syn	FAD1
+			gene_syn	FANCD
+			gene_syn	FANCD1
+			gene_syn	GLM3
+			gene_syn	PNCA2
+			gene_syn	XRCC11
+			gene_desc	BRCA2 DNA repair associated
+			db_xref	GeneID:675
+			db_xref	HGNC:HGNC:1101
+			db_xref	MIM:600185
+1	160	exon
+			inference	alignment:Splign:2.1.0
+161	266	exon
+			inference	alignment:Splign:2.1.0
+191	193	misc_feature
+			note	upstream in-frame stop codon
+200	10456	CDS
+			product	breast cancer type 2 susceptibility protein isoform 1
+			product	BRCA1/BRCA2-containing complex, subunit 2
+			product	breast cancer type 2 susceptibility protein
+			product	DNA repair-associated BRCA2
+			product	breast cancer 2 tumor suppressor
+			product	breast and ovarian cancer susceptibility gene, early onset
+			product	Fanconi anemia group D1 protein
+			product	breast and ovarian cancer susceptibility protein 2
+			product	breast cancer 2, early onset
+			product	mutant BRCA2
+			product	mutant DNA repair-associated protein 2
+			product	BRCA2 DNA repair associated protein
+			protein_id	ref|NP_000050.3|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS9344.1
+267	515	exon
+			inference	alignment:Splign:2.1.0
+516	624	exon
+			inference	alignment:Splign:2.1.0
+625	674	exon
+			inference	alignment:Splign:2.1.0
+675	715	exon
+			inference	alignment:Splign:2.1.0
+716	830	exon
+			inference	alignment:Splign:2.1.0
+831	880	exon
+			inference	alignment:Splign:2.1.0
+881	992	exon
+			inference	alignment:Splign:2.1.0
+993	2108	exon
+			inference	alignment:Splign:2.1.0
+2109	7040	exon
+			inference	alignment:Splign:2.1.0
+7041	7136	exon
+			inference	alignment:Splign:2.1.0
+7137	7206	exon
+			inference	alignment:Splign:2.1.0
+7207	7634	exon
+			inference	alignment:Splign:2.1.0
+7635	7816	exon
+			inference	alignment:Splign:2.1.0
+7817	8004	exon
+			inference	alignment:Splign:2.1.0
+8005	8175	exon
+			inference	alignment:Splign:2.1.0
+8176	8530	exon
+			inference	alignment:Splign:2.1.0
+8531	8686	exon
+			inference	alignment:Splign:2.1.0
+8687	8831	exon
+			inference	alignment:Splign:2.1.0
+8832	8953	exon
+			inference	alignment:Splign:2.1.0
+8954	9152	exon
+			inference	alignment:Splign:2.1.0
+9153	9316	exon
+			inference	alignment:Splign:2.1.0
+9317	9455	exon
+			inference	alignment:Splign:2.1.0
+9456	9700	exon
+			inference	alignment:Splign:2.1.0
+9701	9847	exon
+			inference	alignment:Splign:2.1.0
+9848	11954	exon
+			inference	alignment:Splign:2.1.0
+11933	11938	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+11954	11954	polyA_site
+			note	major polyA site
+

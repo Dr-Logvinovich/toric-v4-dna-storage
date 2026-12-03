@@ -1,0 +1,45 @@
+>Feature ref|NM_002046.7|
+1	1285	gene
+			gene	GAPDH
+			gene_syn	G3PD
+			gene_syn	GAPD
+			gene_syn	HEL-S-162eP
+			gene_desc	glyceraldehyde-3-phosphate dehydrogenase
+			db_xref	GeneID:2597
+			db_xref	HGNC:HGNC:4141
+			db_xref	MIM:138400
+1	53	exon
+			inference	alignment:Splign:2.1.0
+54	105	exon
+			inference	alignment:Splign:2.1.0
+77	1084	CDS
+			product	glyceraldehyde-3-phosphate dehydrogenase isoform 1
+			product	aging-associated gene 9 protein
+			product	OCAS, p38 component
+			product	peptidyl-cysteine S-nitrosylase GAPDH
+			product	epididymis secretory sperm binding protein Li 162eP
+			product	Oct1 coactivator in S phase, 38 Kd component
+			EC_number	1.2.1.12
+			protein_id	ref|NP_002037.2|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS8549.1
+106	205	exon
+			inference	alignment:Splign:2.1.0
+206	312	exon
+			inference	alignment:Splign:2.1.0
+313	403	exon
+			inference	alignment:Splign:2.1.0
+404	519	exon
+			inference	alignment:Splign:2.1.0
+520	601	exon
+			inference	alignment:Splign:2.1.0
+602	1014	exon
+			inference	alignment:Splign:2.1.0
+1015	1285	exon
+			inference	alignment:Splign:2.1.0
+1262	1267	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+1285	1285	polyA_site
+			note	major polyA site
+

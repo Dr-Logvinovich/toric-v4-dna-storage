@@ -1,0 +1,50 @@
+>Feature ref|NM_024675.4|
+1	4008	gene
+			gene	PALB2
+			gene_syn	BROVCA5
+			gene_syn	FANCN
+			gene_syn	PNCA3
+			gene_desc	partner and localizer of BRCA2
+			db_xref	GeneID:79728
+			db_xref	HGNC:HGNC:26144
+			db_xref	MIM:610355
+1	201	exon
+			inference	alignment:Splign:2.1.0
+28	30	misc_feature
+			note	upstream in-frame stop codon
+154	3714	CDS
+			product	partner and localizer of BRCA2 isoform 1
+			product	mutant partner and localizer of BRCA2
+			protein_id	ref|NP_078951.2|
+			note	isoform 1 is encoded by transcript variant 1
+			db_xref	CCDS:CCDS32406.1
+202	261	exon
+			inference	alignment:Splign:2.1.0
+262	364	exon
+			inference	alignment:Splign:2.1.0
+365	1837	exon
+			inference	alignment:Splign:2.1.0
+1838	2667	exon
+			inference	alignment:Splign:2.1.0
+2668	2739	exon
+			inference	alignment:Splign:2.1.0
+2740	2901	exon
+			inference	alignment:Splign:2.1.0
+2902	2987	exon
+			inference	alignment:Splign:2.1.0
+2988	3149	exon
+			inference	alignment:Splign:2.1.0
+3150	3266	exon
+			inference	alignment:Splign:2.1.0
+3267	3354	exon
+			inference	alignment:Splign:2.1.0
+3355	3503	exon
+			inference	alignment:Splign:2.1.0
+3504	4008	exon
+			inference	alignment:Splign:2.1.0
+3987	3992	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+4008	4008	polyA_site
+			note	major polyA site
+

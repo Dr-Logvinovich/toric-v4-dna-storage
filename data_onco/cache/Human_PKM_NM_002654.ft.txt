@@ -1,0 +1,65 @@
+>Feature ref|NM_002654.6|
+1	2305	gene
+			gene	PKM
+			gene_syn	CTHBP
+			gene_syn	HEL-S-30
+			gene_syn	OIP3
+			gene_syn	p58
+			gene_syn	PK3
+			gene_syn	PKM2
+			gene_syn	TCB
+			gene_syn	THBP1
+			gene_desc	pyruvate kinase M1/2
+			db_xref	GeneID:5315
+			db_xref	HGNC:HGNC:9021
+			db_xref	MIM:179050
+1	75	exon
+			inference	alignment:Splign:2.1.0
+76	242	exon
+			inference	alignment:Splign:2.1.0
+89	1684	CDS
+			product	pyruvate kinase PKM isoform a
+			product	PK, muscle type
+			product	OPA-interacting protein 3
+			product	pyruvate kinase PKM
+			product	epididymis secretory protein Li 30
+			product	thyroid hormone-binding protein, cytosolic
+			product	pyruvate kinase isozymes M1/M2
+			product	tumor M2-PK
+			product	pyruvate kinase 2/3
+			product	pyruvate kinase muscle isozyme
+			product	thyroid hormone-binding protein 1
+			product	cytosolic thyroid hormone-binding protein
+			product	pyruvate kinase, muscle
+			product	tyrosine-protein kinase PKM2
+			product	threonine-protein kinase PKM2
+			EC_number	2.7.1.40
+			EC_number	2.7.11.1
+			EC_number	2.7.10.2
+			protein_id	ref|NP_002645.3|
+			note	isoform a is encoded by transcript variant 1
+			db_xref	CCDS:CCDS32284.1
+243	334	exon
+			inference	alignment:Splign:2.1.0
+335	466	exon
+			inference	alignment:Splign:2.1.0
+467	653	exon
+			inference	alignment:Splign:2.1.0
+654	924	exon
+			inference	alignment:Splign:2.1.0
+925	1075	exon
+			inference	alignment:Splign:2.1.0
+1076	1228	exon
+			inference	alignment:Splign:2.1.0
+1229	1395	exon
+			inference	alignment:Splign:2.1.0
+1396	1577	exon
+			inference	alignment:Splign:2.1.0
+1578	2305	exon
+			inference	alignment:Splign:2.1.0
+2284	2289	regulatory
+			note	hexamer: AATAAA
+			regulatory_class	polyA_signal_sequence
+2305	2305	polyA_site
+			note	major polyA site
+

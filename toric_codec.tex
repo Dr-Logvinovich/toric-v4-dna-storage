@@ -1,0 +1,609 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!65!black,
+  pdftitle={Self-Clocking Klein V4 Toric DNA Storage (v3.4.0 Mirror Duplex Suite)},
+  pdfauthor={Victor Logvinovich, Jean-Claude Perez}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Vfour}{V_4}
+\newcommand{\chiSW}{\chi_{\mathrm{SW}}}
+\newcommand{\chiRY}{\chi_{\mathrm{RY}}}
+\newcommand{\chiKM}{\chi_{\mathrm{KM}}}
+\newcommand{\dSW}{\Delta\mathrm{SW}}
+\newcommand{\dRY}{\Delta\mathrm{RY}}
+\newcommand{\dKM}{\Delta\mathrm{KM}}
+\newcommand{\muhalf}{\mu_{50}}
+\newcommand{\RC}{\mathrm{RC}}
+
+\title{\textbf{Self-Clocking Klein $\Vfour$ Toric DNA Storage: Transition-Immune Archival Encoding, Duplex Steric-Parity Erasure Doubling, and Reference-Free Somatic Mutagenesis Dosimetry in Living Cells}}
+
+\author{%
+  \textbf{Victor Logvinovich}$^{1}$ and \textbf{Jean-Claude Perez}$^{2}$\\[6pt]
+  \small $^{1}$Master of Physical and Mathematical Sciences, Researcher in Pedagogical Sciences (Mathematics),\\
+  \small Kobrin, Belarus. \texttt{lomakez@icloud.com}, ORCID: \href{https://orcid.org/0009-0007-2040-6955}{0009-0007-2040-6955}\\[4pt]
+  \small $^{2}$PhD in Mathematics and Computer Science, Retired IBM AI European Research Centre, Montpellier;\\
+  \small Luc Montagnier Foundation. \texttt{jeanclaudeperez2@gmail.com}, ORCID: \href{https://orcid.org/0000-0001-6446-2042}{0000-0001-6446-2042}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Archival DNA storage in living cells faces a fundamental biochemical mismatch: conventional digital encodings treat all twelve single-nucleotide substitutions symmetrically, whereas somatic mutagenesis in human cells is overwhelmingly dominated by spontaneous cytosine deamination, CpG aging clocks, ultraviolet photolesions, and APOBEC3 cytidine deamination---processes that predominantly induce purine/pyrimidine-preserving transitions ($\mathrm{C}\!\leftrightarrow\!\mathrm{T}$, $\mathrm{G}\!\leftrightarrow\!\mathrm{A}$). Here we present the \textbf{Self-Clocking Mirror-Duplex Toric $\Vfour$ DNA Archive} (\texttt{v3.4.0}), a deterministic, zero-random-number-generator (Zero-RNG) coding architecture grounded in the exact orthogonal decomposition of the nucleotide alphabet under the Klein four-group $\Vfour = \{\chiSW, \chiRY, \chiKM\}$. Combining SHA-256 counter-mode coset whitening and embedded CRC-32 self-certification with bounded-distance algebraic error correction strictly inside the transition-invariant steric channel $\chiRY$, we free the orthogonal hydrogen-bond channel $\chiSW$ to act simultaneously as a mirror-symmetric biological shield and a reference-free molecular clock. We prove the exact causal \texttt{TC}-frustration obstruction ($0/64$ recurrent states), establish the sharp causal $\mathrm{RLL}(6)\to\mathrm{RLL}(7)$ threshold alongside the minimal 47-state $\mathrm{RLL}(3)$ automaton ($C = 1.6845\text{ bits/nt}$), and prove \textbf{Theorem~C1d}: without any bit-stuffing, a 15-state irreducible Viterbi compiler ($\lambda_{\max} = 3.130180$, $C = 1.6462\text{ bits/nt}$) enforces $\mathrm{CpG}=0$, $\mathrm{APOBEC3\ (TCW/WGA)}=0$, and $\mathrm{MaxRun}\le 2$ simultaneously on both Watson and Crick strands ($\RC(\mathcal{L}_{\mathrm{armor}}^{(2)}) = \mathcal{L}_{\mathrm{armor}}^{(2)}$), and is mathematically unimprovable because $\mathrm{MaxRun}=1$ is impossible even with infinite lookahead. Furthermore, exploiting the Watson--Crick mirror action $\chiRY(\bar{b}) = -\chiRY(b)$, we prove \textbf{Theorems~C3a--c}: (i) primer-free strand polarity identification ($\mathbf{u}(\RC(x_t)) = \mathbf{1}\oplus\mathrm{rev}(\mathbf{u}(x_t))$); (ii) an orthogonal $4+4+8$ Klein $\Vfour$ partition of all 16 duplex pairs $(w,c)\in\Sigma^2$ under which wobble transitions ($\mathrm{G\!:\!T},\mathrm{A\!:\!C}$) incur \emph{zero} errors and \emph{zero} erasures while steric transversions ($\mathrm{R\!:\!R},\mathrm{Y\!:\!Y}$) register as exact located erasures, doubling Perfect Golay $[23,12,7]$ from $t=3$ to $e=6$ single-strand transversions per block ($\mathrm{BCH}[63,24,15]$ from $t=7$ to $e=14$) at zero extra DNA while resolving Watson-vs-Crick strand attribution without a reference; and (iii) reference-free 12-channel and 192-context transcriptional strand-bias (TC-NER) dosimetry. Evaluated under exact continuous-time Markov chain (CTMC) hazards $1 - e^{-\mu w}$ across 20,400 verified hg38 SNVs from 16 live NCI GDC TCGA cohorts and 60 human RefSeq genes, iso-DNA \texttt{Toric\_V4 + BCH[63,24,15]} ($13{,}356\text{ bp}$) dominates optimal 50/50 channel-interleaved Gray/Klein 2-bit $\mathrm{BCH}[31,6,15]$ ($13{,}113\text{ bp}$) across 5/6 human mutational regimes ($1.00\times$--$2.34\times$ on prose; $1.01\times$--$2.30\times$ on musical notation), while in duplex mode \texttt{Toric\_V4 + Golay[23,12,7]} dominates interleaved 2-bit Golay across all 6/6 regimes ($1.15\times$--$5.44\times$).
+\end{abstract}
+
+\noindent\textbf{Keywords:} DNA data storage; Klein four-group; transition-immune coding; duplex erasure decoding; Watson--Crick mirror duality; Perron--Frobenius capacity; Perfect Binary Golay code; primitive BCH code; TCGA somatic mutagenesis; molecular black-box recorder.
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% =====================================================================
+
+Deoxyribonucleic acid (DNA) offers unmatched volumetric information density and multi-century chemical longevity, motivating rapid advances in both \textit{in vitro} oligonucleotide archives \cite{church2012,goldman2013,erlich2017,organick2018} and \textit{in vivo} cellular memory cassettes integrated into bacterial or mammalian genomes \cite{shipman2017,hao2020,kang2026}. Yet transitioning from frozen synthetic oligo pools to metabolically active living cells---such as engineered human cell lines, therapeutic CAR-T cells, induced pluripotent stem cells (iPSCs), or organoids---exposes stored sequences to an aggressive, strongly anisotropic mutational environment. Inside a dividing mammalian cell, DNA is continuously modified by spontaneous hydrolytic deamination of 5-methylcytosine at CpG dinucleotides (the COSMIC SBS1 aging clock), endogenous APOBEC3A/3B cytidine deaminases targeting $\mathrm{TCW}$/$\mathrm{WGA}$ motifs (SBS2/SBS13), ultraviolet pyrimidine-dimer photolesions (SBS7a), and polymerase slippage at homopolymer runs \cite{alexandrov2020}.
+
+Existing DNA coding schemes generally treat the four-letter alphabet $\{\mathrm{A},\mathrm{C},\mathrm{G},\mathrm{T}\}$ as a uniform memoryless channel constrained only by global GC balance and maximum homopolymer length. Two major families illustrate the resulting limitations:
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+    \item \textbf{Multi-clone composite-letter codecs (e.g., 10-ary IUPAC DNA CODEC \cite{kang2026}).} Distributing composite IUPAC symbols across four clonal sub-populations (two payload lines $P_1, P_2$ and two masking lines $M_1, M_2$) raises nominal density per clone and suppresses homopolymers, but introduces clonal drift and selective dropout during longitudinal passaging, multiplies total synthesized DNA fourfold, and leaves every individual clone exposed to native CpG methylation ($\mathrm{CpG\ O/E} \approx 1.0$) and APOBEC3 hotspots.
+    \item \textbf{Single-clone 2-bit binary codecs with standard ECC.} Mapping two bits per nucleotide eliminates multi-population drift and attains high nominal density ($2.0\text{ bits/nt}$ raw). Even when steel-manned with cryptographic stream whitening, embedded CRC-32, an optimal Gray/Klein bit assignment separating purine/pyrimidine identity from hydrogen-bond strength, and optimal 50/50 $\chiRY/\chiSW$ channel interleaving across blocks, storing logical payload in \textit{both} bits leaves half of the stored information directly exposed to transition mutations ($\mathrm{C}\!\leftrightarrow\!\mathrm{T}$, $\mathrm{G}\!\leftrightarrow\!\mathrm{A}$), burns erasures on wobble base pairs ($\mathrm{G\!:\!T}$, $\mathrm{A\!:\!C}$) in duplex reads, and forfeits all degrees of freedom needed to purge biological mutation hotspots ($\mathrm{CpG}$, $\mathrm{APOBEC3}$, and homopolymers).
+\end{enumerate}
+
+Natural human protein-coding genes solve a closely related problem. Across 60 canonical human RefSeq genes, mammalian coding sequences exhibit strong genome-wide CpG suppression ($\mathrm{CpG\ O/E} = 0.32$--$0.45$) and concentrate amino-acid identity inside the purine/pyrimidine ($\mathrm{R}/\mathrm{Y}$) channel rather than the strong/weak ($\mathrm{S}/\mathrm{W}$) hydrogen-bond channel. This biological design raises two fundamental questions: \emph{First, if a single-clone synthetic DNA archive reserves the transition-invariant steric channel $\chiRY$ for error-corrected logical data and deploys the orthogonal hydrogen-bond channel $\chiSW$ as a deterministic biological shield, can it outperform steel-manned 50/50-interleaved 2-bit codes at equal synthesized DNA length? Second, what new algebraic capabilities emerge when both complementary strands of the double helix (Watson and Crick) are analyzed jointly under the mirror action of $\Vfour$?}
+
+In this work, we answer both questions through an exact, zero-parameter, Zero-RNG analytical and empirical benchmark (\texttt{toric\_dna\_codec\_benchmark.py} \texttt{v3.4.0}, 24/24 formal algebraic proofs) evaluated against 20,400 verified hg38 somatic single-nucleotide variants (SNVs) across 16 live NCI GDC TCGA cohorts and 60 human RefSeq genes:
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+    \item \textbf{Exact Klein $\Vfour$ decoupling, sharp causal RLL thresholds, and unimprovable self-dual armor (Theorems~\ref{thm:c0}--\ref{thm:c1d}).} We prove exact substitution orthogonality $\mathbf{M}^\top\mathbf{M} = 8I_3$, establish the causal \texttt{TC}-frustration obstruction ($0/64$ states) and sharp causal $\mathrm{RLL}(6)\to\mathrm{RLL}(7)$ threshold ($32 \to 0$ minimal irreducible states; peak $\mathrm{RLL}(3)$ Shannon capacity $C = 1.6845\text{ bits/nt}$ \cite{shannon1948}), and prove Theorem~\ref{thm:c1d}: without bit-stuffing, a 15-state irreducible Viterbi compiler ($\lambda_{\max}=3.130180$, $C = 1.6462\text{ bits/nt}$) enforces $\mathrm{CpG}=0$, $\mathrm{APOBEC3}=0$, and $\mathrm{MaxRun}\le 2$ simultaneously on both Watson and Crick strands ($\RC(\mathcal{L}_{\mathrm{armor}}^{(2)}) = \mathcal{L}_{\mathrm{armor}}^{(2)}$), and is unimprovable because $\mathrm{MaxRun}=1$ is impossible even with infinite lookahead.
+    \item \textbf{Exact continuous-time Markov chain (CTMC) Pareto dominance at equal DNA length and equal ECC.} Using exact non-homogeneous Poisson hazards $1 - e^{-\mu w_c(\tau_i)}$, fair embedded CRC-32 across all ECC codes, and conservative Fr\'echet/FKG bounds, 1-clone iso-DNA \texttt{Toric\_V4 + BCH[63,24,15]} ($t=7$, $13{,}356\text{ bp}$) outperforms optimal 50/50-interleaved Gray/Klein 2-bit $\mathrm{BCH}[31,6,15]$ ($t=7$, $13{,}113\text{ bp}$) across 5/6 human mutational regimes on both English prose ($1.00\times$--$2.34\times$) and symbolic musical notation ($1.01\times$--$2.30\times$), while \texttt{Toric\_V4 + Golay[23,12,7]} ($9{,}729\text{ bp}$) beats 50/50-interleaved 2-bit Golay across all 6/6 regimes ($1.05\times$--$4.49\times$).
+    \item \textbf{Watson--Crick mirror duplex architecture (Theorems~\ref{thm:c3a}--\ref{thm:c3c}).} Using the mirror identity $\chiRY(\bar{b}) = -\chiRY(b)$, we prove: (i) primer-free Crick auto-orientation via $\mathbf{u}(\RC(x_t)) = \mathbf{1}\oplus\mathrm{rev}(\mathbf{u}(x_t))$ and CRC-32; (ii) an orthogonal $4+4+8$ partition of all 16 duplex pairs $(w,c)$ under which wobble transitions ($\mathrm{G\!:\!T},\mathrm{A\!:\!C}$) generate zero errors and zero erasures whereas steric transversions ($\mathrm{R\!:\!R},\mathrm{Y\!:\!Y}$) generate located erasures, doubling Golay $[23,12,7]$ from $t=3$ to $e=6$ single-strand transversions per block ($\mathrm{BCH}[63,24,15]$ from $t=7$ to $e=14$) at zero extra DNA and yielding $6/6$ regime dominance ($1.15\times$--$5.44\times$) over interleaved 2-bit Golay; and (iii) reference-free 12-channel and 192-context transcriptional strand-bias (TC-NER) dosimetry.
+    \item \textbf{Self-certifying 96-channel COSMIC and doublet dosimeter (Theorem~\ref{thm:c2plus}).} Deterministic reconstruction of $x_0$ paired with embedded CRC-32 certifies decoding integrity and extracts exact 96-channel COSMIC spectra, UV doublet substitutions ($\mathrm{CC\!>\!TT}$), Poisson deamination dose $\hat{\mu}_{\mathrm{deam}}$, and hydrogen-bond shift $\overline{\dSW}$ with $0.00\%$ error up to $49.99\%$ transition corruption.
+\end{itemize}
+
+% =====================================================================
+\section{Mathematical Framework and Exact Theorems}
+\label{sec:math}
+% =====================================================================
+
+\subsection{Klein $\Vfour$ Character Decomposition and Substitution Orthogonality}
+\label{sec:v4}
+
+Let $\Sigma = \{\mathrm{A},\mathrm{C},\mathrm{G},\mathrm{T}\}$ denote the DNA nucleotide alphabet. Equipping $\Sigma$ with the structure of the Klein four-group $\Vfour \cong \mathbb{Z}_2 \times \mathbb{Z}_2$ yields three non-trivial real characters $\chiSW, \chiRY, \chiKM : \Sigma \to \{-1,+1\}$ capturing the three canonical biophysical partitions of DNA:
+\begin{align}
+    \chiSW(b) &= \begin{cases} +1, & b \in \{\mathrm{G},\mathrm{C}\} \text{ (strong, 3 H-bonds)}, \\ -1, & b \in \{\mathrm{A},\mathrm{T}\} \text{ (weak, 2 H-bonds)}, \end{cases} \nonumber\\
+    \chiRY(b) &= \begin{cases} +1, & b \in \{\mathrm{A},\mathrm{G}\} \text{ (purine, bicyclic)}, \\ -1, & b \in \{\mathrm{C},\mathrm{T}\} \text{ (pyrimidine, monocyclic)}, \end{cases} \label{eq:v4chars}\\
+    \chiKM(b) &= \chiSW(b)\,\chiRY(b) = \begin{cases} +1, & b \in \{\mathrm{G},\mathrm{T}\} \text{ (keto)}, \\ -1, & b \in \{\mathrm{A},\mathrm{C}\} \text{ (amino)}. \end{cases} \nonumber
+\end{align}
+For each of the 12 ordered single-nucleotide substitutions $a \to b$ ($a,b \in \Sigma$, $a \neq b$), define the half-step shift vector
+\begin{equation}
+    \mathbf{m}(a \to b)
+    = \frac{1}{2}\Bigl(
+        \chiSW(b) - \chiSW(a),\;
+        \chiRY(b) - \chiRY(a),\;
+        \chiKM(b) - \chiKM(a)
+      \Bigr) \in \{-1, 0, +1\}^3,
+\end{equation}
+and stack all 12 rows into the substitution incidence matrix $\mathbf{M} \in \{-1,0,+1\}^{12 \times 3}$.
+
+\begin{theorem}[Exact $\Vfour$ Substitution Orthogonality and Channel Decoupling (Theorem~C0)]
+\label{thm:c0}
+The $12 \times 3$ substitution matrix $\mathbf{M}$ satisfies exact column orthogonality:
+\begin{equation}
+    \mathbf{M}^\top \mathbf{M} = 8 I_3.
+\end{equation}
+Moreover, the 12 single-nucleotide substitutions partition into three disjoint 4-element classes, each annihilating exactly one $\Vfour$ coordinate (Table~\ref{tab:v4partition}). Every transition ($\mathrm{C}\!\leftrightarrow\!\mathrm{T}$, $\mathrm{G}\!\leftrightarrow\!\mathrm{A}$) satisfies $\dRY = 0$ identically while flipping both $\chiSW$ and $\chiKM$.
+\end{theorem}
+
+\begin{proof}
+Each non-trivial character $\chi \in \{\chiSW,\chiRY,\chiKM\}$ takes value $+1$ on two bases and $-1$ on two bases. Across the 12 ordered pairs $(a,b)$ with $a \neq b$, exactly $2 \times 2 = 4$ pairs satisfy $\chi(a)=\chi(b)$ (contributing $0$), and $8$ pairs satisfy $\chi(a)=-\chi(b)$ (contributing $(\pm 1)^2 = 1$), giving diagonal entries $(\mathbf{M}^\top \mathbf{M})_{kk} = 8$. For distinct characters $\chi_j \neq \chi_k$, their product $\chi_\ell = \chi_j \chi_k$ is the third non-trivial character; a pair $(a,b)$ flips both $\chi_j$ and $\chi_k$ iff $\chi_\ell(a)=\chi_\ell(b)$ with $a \neq b$ (4 pairs), on which two have $(\Delta_j,\Delta_k) = (\pm 1, \pm 1)$ and two have $(\pm 1, \mp 1)$, canceling the off-diagonal inner product identically to $0$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Klein $\Vfour$ partition of all 12 single-nucleotide substitutions and bit-flip action on optimal Gray/Klein 2-bit DNA ($\mathrm{bit}_0 = \frac{1+\chiRY}{2}$, $\mathrm{bit}_1 = \frac{1-\chiSW}{2}$) versus \texttt{Toric\_V4} ($\chiRY$-only payload).}
+\label{tab:v4partition}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lcccccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+Substitution Class & Members (4 each) & $|\dSW|$ & $|\dRY|$ & $|\dKM|$ & Gray 2-bit & \texttt{Toric\_V4} Error & Primary Human Somatic Driver \\
+\midrule
+Transitions (Ti) & $\mathrm{C\!\leftrightarrow\!T},\; \mathrm{G\!\leftrightarrow\!A}$ & $1$ & $\mathbf{0}$ & $1$ & $\mathrm{bit}_1$ only & \textbf{0 (Immune)} & CpG SBS1, UV SBS7a, APOBEC SBS2 \\
+SW-Preserving Tv & $\mathrm{C\!\leftrightarrow\!G},\; \mathrm{A\!\leftrightarrow\!T}$ & $0$ & $1$ & $1$ & $\mathrm{bit}_0$ only & $1$ bit (ECC) & APOBEC SBS13 ($\mathrm{TCW\!>\!TGW}$) \\
+KM-Preserving Tv & $\mathrm{G\!\leftrightarrow\!T},\; \mathrm{A\!\leftrightarrow\!C}$ & $1$ & $1$ & $0$ & \textbf{Both bits} & $1$ bit (ECC) & Smoking SBS4, ROS SBS18 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{remark}[Optimal Steel-Manned 50/50 Interleaved Gray/Klein 2-Bit Baseline]
+To ensure an unbiased benchmark against single-clone 2-bit storage (\texttt{Std2bit}), each nucleotide $b \in \Sigma$ is assigned its optimal Gray/Klein pair $(\mathrm{bit}_0, \mathrm{bit}_1) = (\frac{1+\chiRY(b)}{2}, \frac{1-\chiSW(b)}{2})$, giving $(0,0)\mapsto\mathrm{C}$, $(0,1)\mapsto\mathrm{T}$, $(1,0)\mapsto\mathrm{G}$, and $(1,1)\mapsto\mathrm{A}$. Furthermore, we evaluate \texttt{Std2bit} under optimal 50/50 $\chiRY/\chiSW$ channel interleaving (\texttt{Int}), alternating $\chiRY$ and $\chiSW$ bits across even/odd positions and separating the two halves of the whitened codeword across distinct ECC blocks. This reduces the effective per-block error hazard from the worst-case $\chiSW$ stream to the 50/50 average $\frac{1}{2}(w_{\mathrm{RY}} + w_{\mathrm{SW}})$ and eliminates intra-block KM transversion correlation.
+\end{remark}
+
+% ---------------------------------------------------------------------
+\subsection{Biological Armor Languages, Causal RLL Thresholds, and Unimprovable Self-Dual Capacity}
+\label{sec:capacity}
+
+In \texttt{Toric\_V4}, a logical binary stream $\mathbf{u} = (u_1,\dots,u_L) \in \{0,1\}^L$ fixes $u_i = \frac{1+\chiRY(b_i)}{2}$ at every position $i$, leaving a two-element choice $b_i \in \mathcal{A}(u_i)$ controlled by $\chiSW$, where $\mathcal{A}(0) = \{\mathrm{C},\mathrm{T}\}$ and $\mathcal{A}(1) = \{\mathrm{A},\mathrm{G}\}$. We deploy $\chiSW$ to eliminate three dominant somatic instability motifs: methylated $\mathrm{CpG}$ dinucleotides ($\mathrm{CG}$), homopolymer runs ($\mathrm{Hom}_k$), and both strands of the APOBEC3A/3B consensus $\mathcal{F}_{\mathrm{A3}} = \{\mathrm{TCA}, \mathrm{TCT}, \mathrm{AGA}, \mathrm{TGA}\}$.
+
+\begin{theorem}[Universal CpG- and Homopolymer-Free Fiber Lifting (Theorem~C1a)]
+\label{thm:c1a}
+For every binary sequence $\mathbf{u} \in \{0,1\}^L$ ($L \ge 1$), there exists a realization $x \in \Sigma^L$ with $\frac{1+\chiRY(x_i)}{2} = u_i$ having strictly zero $\mathrm{CpG}$ dinucleotides and strictly zero dinucleotide homopolymers ($x_i \neq x_{i-1}$, $\mathrm{MaxRun}=1$).
+\end{theorem}
+
+\begin{proof}
+Induct on $i$: for $u_i=0$, neither $\mathrm{C}$ nor $\mathrm{T}$ can complete $\mathrm{CG}$ and at least one differs from $x_{i-1}$; for $u_i=1$, choosing $\mathrm{A}$ if $x_{i-1} \neq \mathrm{A}$ and $\mathrm{G}$ if $x_{i-1} = \mathrm{A}$ avoids both $\mathrm{CG}$ and $x_i = x_{i-1}$.
+\end{proof}
+
+\begin{theorem}[Causal \texttt{TC}-Frustration Obstruction (Theorem~C1b)]
+\label{thm:c1b}
+Let $\mathcal{L}_{\mathrm{armor}}^{(3)} \subset \Sigma^*$ forbid $\mathrm{CG}$, $\mathcal{F}_{\mathrm{A3}} = \{\mathrm{TCA},\mathrm{TCT},\mathrm{AGA},\mathrm{TGA}\}$, and length-4 homopolymers ($\mathrm{Hom}_4 = 0$). Under unconstrained binary inputs $\mathbf{u} \in \{0,1\}^*$, the causal (zero-lookahead) 3-mer automaton of $\mathcal{L}_{\mathrm{armor}}^{(3)}$ has exactly $0/64$ recurrent states.
+\end{theorem}
+
+\begin{proof}
+Any state ending in $\mathrm{TC}$ cannot accept $u=1$ ($\mathrm{TCA} \in \mathcal{F}_{\mathrm{A3}}$, $\mathrm{TCG}$ contains $\mathrm{CG}$). Hence any state ending in $\mathrm{T}$ receiving $0^4$ is forced into $\mathrm{TTTT}$ ($\mathrm{Hom}_4$ violation), killing all $\mathrm{T}$-ending states; any state ending in $\mathrm{C}$ receiving $0^4$ is then forced into $\mathrm{CCCC}$, collapsing the recurrent state set to $\emptyset$.
+\end{proof}
+
+\begin{theorem}[Causal $\mathrm{RLL}(k)$ Minimal Irreducible SCCs and Sharp $\mathrm{RLL}(6)\to\mathrm{RLL}(7)$ Threshold (Theorem~C1c)]
+\label{thm:c1c}
+Under causal (zero-lookahead) $\mathrm{RLL}(k)$ bit-stuffing (forbidding $k+1$ consecutive $0$-bits) inside $\mathcal{L}_{\mathrm{armor}}^{(3)}$:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item For $k=3$, the minimal strongly connected component (SCC) has $|\mathcal{S}_{\mathrm{SCC}}(3)| = 47$ closed recurrent states with Perron--Frobenius eigenvalue $\lambda_{\max} = 3.21425915$ and exact Shannon capacity \cite{shannon1948}
+    \begin{equation}
+        C_{\mathrm{tot}}^{(3)} = \log_2 \lambda_{\max} = 1.684486\text{ bits/nt}
+        = \underbrace{0.946777\text{ bits/nt}}_{C_{\mathrm{RY}}\;(\mathrm{RLL}(3)\text{ data})}
+        + \underbrace{0.737709\text{ bits/nt}}_{C_{\mathrm{SW}\mid\mathrm{RY}}\;(\chiSW\text{ armor/clock})},
+    \end{equation}
+    where $C_{\mathrm{RY}} = \log_2 \rho_3$ and $\rho_3$ is the positive root of $x^4 - x^3 - x^2 - x - 1 = 0$.
+    \item Causal $\mathrm{RLL}(k)$ remains solvable up to $k=6$ ($|\mathcal{S}_{\mathrm{SCC}}(6)| = 32$ states, $\lambda_{\max} = 2.390850$, $C_{\mathrm{RY}} = 0.994192\text{ bits/nt}$) and undergoes a sharp phase collapse to $0$ states at $k=7$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Construct the product state space $(w, z) \in \Sigma^3 \times \{0,\dots,k\}$ tracking trailing $0$-bits $z$, prune states lacking legal transitions for any allowed $u \in \mathcal{U}(z)$, and extract the terminal strongly connected component via Kosaraju's algorithm. For $k=3$, pruning leaves a unique closed 47-state SCC; for $k=6$, a 32-state SCC; for $k \ge 7$, fixed-point pruning empties the state space.
+\end{proof}
+
+Crucially, allowing finite lookahead (Viterbi dynamic programming across $\mathbf{u}$) eliminates bit-stuffing altogether while tightening the homopolymer bound from $\mathrm{MaxRun} \le 3$ down to $\mathrm{MaxRun} \le 2$ on \emph{both} strands simultaneously.
+
+\begin{theorem}[Unimprovable Unstuffed Mirror-Self-Dual Armor $\mathcal{L}_{\mathrm{armor}}^{(2)}$ (Theorem~C1d)]
+\label{thm:c1d}
+Let $\mathcal{L}_{\mathrm{armor}}^{(2)} \subset \Sigma^*$ be the constrained language forbidding $\mathrm{CG}$, $\mathcal{F}_{\mathrm{A3}} = \{\mathrm{TCA},\mathrm{TCT},\mathrm{AGA},\mathrm{TGA}\}$, and all length-3 homopolymers ($\mathrm{AAA},\mathrm{CCC},\mathrm{GGG},\mathrm{TTT}$, so $\mathrm{MaxRun} \le 2$). Then:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Exact Watson--Crick mirror self-duality:} $x \in \mathcal{L}_{\mathrm{armor}}^{(2)} \iff \RC(x) \in \mathcal{L}_{\mathrm{armor}}^{(2)}$. Compiling the Watson strand automatically guarantees $\mathrm{CpG}=0$, $\mathrm{APOBEC3}=0$, and $\mathrm{MaxRun} \le 2$ on the complementary Crick strand.
+    \item \textbf{Universal zero-stuffing encodability:} Every binary sequence $\mathbf{u} \in \{0,1\}^L$ ($L \ge 1$) admits a closed-form linear-time lift into $\mathcal{L}_{\mathrm{armor}}^{(2)}$ with zero bit-stuffing, and the 2-mer transition graph forms a single 15-state irreducible (strongly connected) component with $\lambda_{\max} = 3.13017981$ and exact capacity
+    \begin{equation}
+        C_{\mathrm{tot}}^{(2)} = \log_2 \lambda_{\max} = 1.646246\text{ bits/nt}
+        = \underbrace{1.000000\text{ bits/nt}}_{C_{\mathrm{RY}}\;(\text{unstuffed data})}
+        + \underbrace{0.646246\text{ bits/nt}}_{C_{\mathrm{SW}\mid\mathrm{RY}}\;(\text{residual }\chiSW\text{ armor/clock})}.
+    \end{equation}
+    \item \textbf{Mathematical unimprovability ($\mathrm{MaxRun}=1$ is impossible):} No encoder---even with infinite lookahead---can satisfy $\mathrm{CpG}=0$, $\mathcal{F}_{\mathrm{A3}}$-avoidance, and $\mathrm{MaxRun}=1$ on all binary inputs $\mathbf{u} \in \{0,1\}^*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Under reverse-complementation, $\RC(\mathrm{CG}) = \mathrm{CG}$, $\RC(\mathrm{TCA}) = \mathrm{TGA}$, $\RC(\mathrm{TCT}) = \mathrm{AGA}$, and $\RC(b^3) = \bar{b}^3$, so the forbidden motif set is closed under $\RC$.
+(2) Given any maximal run $0^k$ in $\mathbf{u}$, map $k=1 \mapsto \mathrm{C}$, $k=2 \mapsto \mathrm{CC}$, odd $k \ge 3 \mapsto \mathrm{C}(\mathrm{TT}\mathrm{CC})^{(k-1)/4}\dots$, and even $k \ge 4 \mapsto \mathrm{CC}(\mathrm{TT}\mathrm{CC})^{(k-2)/4}\dots$; map every run $1^k$ to the prefix of length $k$ of $(\mathrm{AAGG})^\infty$. Transitions between $0$-runs (ending in $\mathrm{C}$ or $\mathrm{T}$) and $1$-runs (starting with $\mathrm{A}$) form only $\mathrm{CA}$ or $\mathrm{TA}$, and transitions from $1$-runs (ending in $\mathrm{A}$ or $\mathrm{G}$) to $0$-runs (starting with $\mathrm{C}$) form only $\mathrm{AC}$ or $\mathrm{GC}$; neither $\mathrm{CG}$ nor any element of $\mathcal{F}_{\mathrm{A3}}$ nor any triple repeat can occur. Removing $\mathrm{CG}$ from $\Sigma^2$ leaves $16 - 1 = 15$ states whose adjacency matrix $\mathbf{A}_{15}$ satisfies $(\mathbf{A}_{15} + I_{15})^{15} > 0$ entrywise (irreducible) with $\lambda_{\max}(\mathbf{A}_{15}) = 3.1301798061$.
+(3) To encode $\mathbf{u} = 0^4$ with $\mathrm{MaxRun}=1$, the sequence must alternate between $\mathrm{C}$ and $\mathrm{T}$, forcing either $\mathrm{CTCT}$ or $\mathrm{TCTC}$, both of which contain $\mathrm{TCT} \in \mathcal{F}_{\mathrm{A3}}$; symmetrically, $1^4$ forces $\mathrm{AGAG}$ or $\mathrm{GAGA}$, containing $\mathrm{AGA} \in \mathcal{F}_{\mathrm{A3}}$.
+\end{proof}
+
+% ---------------------------------------------------------------------
+\subsection{Coset-Whitened Golay $[23,12,7]$ and Primitive $\mathrm{BCH}[63,24,15]$ Pipeline}
+\label{sec:pipeline}
+
+To achieve zero clonal drift (1 clonal population), zero error propagation, and fair cryptographic integrity across all compared codecs, the \texttt{Toric\_V4} encoder executes four deterministic stages:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Source compression and embedded CRC-32:} Deterministic binary Huffman coding maps payload $m$ to $\mathbf{b} \in \{0,1\}^{N_h}$, to which a 32-bit IEEE CRC-32 checksum is appended for every ECC-protected mode (in both \texttt{Toric\_V4} and \texttt{Std2bit} for strict block-length parity).
+    \item \textbf{Algebraic error correction inside $\chiRY$:} The $N_h+32$ bits are encoded into $\mathbf{c} \in \{0,1\}^{N_c}$ via uncoded passthrough (\texttt{Raw}), Hamming $[7,4,3]$ ($t=1$), Perfect Binary Golay $[23,12,7]$ ($t=3$, generator polynomial $g(x) = x^{11}+x^9+x^7+x^6+x^5+x+1$, \texttt{0xAE3}, $d_{\min}=7$, $2{,}048/2{,}048$ unique syndromes) \cite{golay1949,macwilliams1977}, or primitive narrow-sense binary $\mathrm{BCH}[63,24,15]$ ($t=7$, $m=6$, primitive polynomial $x^6+x+1$, generator $g(x) = \texttt{0xf69ac20921}$ containing consecutive roots $\alpha^1,\dots,\alpha^{14}$, matching the synthesized DNA length of $\mathrm{Std2bit + BCH}[31,6,15]$ to within $1.6\%$--$1.9\%$).
+    \item \textbf{Zero-error-propagation SHA-256 CTR coset whitening:} A deterministic keystream $\mathbf{k}_K = \mathrm{SHA256\_CTR}(K, N_c)$ is XORed \emph{after} ECC encoding: $\mathbf{u} = \mathbf{c} \oplus \mathbf{k}_K$, preventing error propagation and whitening byte-level symbol periodicity.
+    \item \textbf{Deterministic Theorem~\ref{thm:c1d} Viterbi $\chiSW$ compilation:} Dynamic programming \cite{viterbi1967} over 3-mer states selects the minimum-cost sequence $x_0 = \mathcal{V}(\mathbf{u}) \in \mathcal{L}_{\mathrm{armor}}^{(2)}$ matching $\chiRY(x_0) = 2\mathbf{u} - 1$, strictly forbidding $\mathrm{CpG}$, $\mathcal{F}_{\mathrm{A3}}$, and $\mathrm{Hom}_3$ ($\mathrm{MaxRun} \le 2$ on both Watson and Crick strands), penalizing 2-mer repeats ($+2.0$), and alternating GC preference ($+0.35$) to stabilize GC near $52.5\%$.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\subsection{Watson--Crick Mirror Duplex Architecture (Theorems~C3a--c)}
+\label{sec:duplex}
+
+In biological DNA, every cassette exists as an antiparallel double helix $(x_0, \bar{x}_0)$ where $\bar{x}_0 = \RC(x_0)$. Under Watson--Crick base pairing $\mathrm{A}\!\leftrightarrow\!\mathrm{T}$, $\mathrm{C}\!\leftrightarrow\!\mathrm{G}$, the three $\Vfour$ characters transform as:
+\begin{equation}
+    \chiSW(\bar{b}) = +\chiSW(b), \qquad
+    \chiRY(\bar{b}) = -\chiRY(b), \qquad
+    \chiKM(\bar{b}) = -\chiKM(b).
+    \label{eq:wc_action}
+\end{equation}
+That is, the physical armor channel $\chiSW$ is mirror-invariant, whereas the logical steric channel $\chiRY$ inverts sign on the complementary Crick strand. This exact symmetry yields three duplex theorems:
+
+\begin{theorem}[Primer-Free Mirror Strand Auto-Orientation (Theorem~C3a)]
+\label{thm:c3a}
+Let $x_t \in \Sigma^L$ be a sequencing readout of unknown strand polarity (either Watson $x_t$ or reverse-complement Crick $\RC(x_t)$). Extracting $\hat{\mathbf{u}}(y) = \frac{1+\chiRY(y)}{2}$ satisfies the exact mirror involution
+\begin{equation}
+    \hat{\mathbf{u}}\!\bigl(\RC(x_t)\bigr) = \mathbf{1} \oplus \mathrm{rev}\!\bigl(\hat{\mathbf{u}}(x_t)\bigr).
+\end{equation}
+Testing $\hat{\mathbf{u}}(y)$ and $\mathbf{1} \oplus \mathrm{rev}(\hat{\mathbf{u}}(y))$ against the embedded CRC-32 checksum self-identifies Watson versus Crick strand polarity with false-orientation probability $< 2^{-32}$ and zero orientation primers or flanking tags.
+\end{theorem}
+
+\begin{theorem}[Duplex Steric-Parity Erasure Doubling, $2t + e \le d_{\min} - 1$ (Theorem~C3b)]
+\label{thm:c3b}
+Consider a duplex readout $(w_i, c_i) \in \Sigma \times \Sigma$ ($i=1,\dots,L$, with $c_i$ aligned antiparallel to $w_i$). Under $\chiRY$, the 16 possible base pairs $(w,c) \in \Sigma^2$ partition orthogonally into $4 + 4 + 8$ (Table~\ref{tab:duplex16}):
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Canonical Watson--Crick pairs (4) and wobble transitions (4):} Whenever $\chiRY(w_i) + \chiRY(c_i) = 0$ (all $\mathrm{R\!:\!Y}$ and $\mathrm{Y\!:\!R}$ pairs, including $\mathrm{G\!:\!T}$, $\mathrm{T\!:\!G}$, $\mathrm{A\!:\!C}$, $\mathrm{C\!:\!A}$), both strands agree identically on $u_i = \frac{1+\chiRY(w_i)}{2}$ with \emph{zero errors and zero erasures}.
+    \item \textbf{Steric transversions (8):} Whenever $\chiRY(w_i) + \chiRY(c_i) = \pm 2 \neq 0$ (all purine--purine $\mathrm{R\!:\!R}$ and pyrimidine--pyrimidine $\mathrm{Y\!:\!Y}$ pairs), position $i$ is flagged as an \emph{exact located erasure} ($e_i = 1$).
+\end{enumerate}
+Consequently, any linear $[n,k,d_{\min}]$ code inside $\chiRY$ uniquely recovers any combination of $t_{\mathrm{ds}}$ unknown dual-strand errors and $e_{\mathrm{ss}}$ located single-strand transversion erasures satisfying $2t_{\mathrm{ds}} + e_{\mathrm{ss}} \le d_{\min} - 1$. In particular, at \emph{zero extra synthesized DNA}, Perfect Golay $[23,12,7]$ ($d_{\min}=7$) doubles from $t=3$ to $e=6$ single-strand transversions per block, and $\mathrm{BCH}[63,24,15]$ ($d_{\min}=15$) doubles from $t=7$ to $e=14$. Moreover, re-encoding $\hat{x}_0 = E_K(\hat{m})$ resolves whether every individual mismatch occurred on Watson ($w_i \neq x_{0,i}, c_i = \bar{x}_{0,i}$), on Crick ($w_i = x_{0,i}, c_i \neq \bar{x}_{0,i}$), or as a fixed double-stranded mutation ($c_i = \bar{w}_i \neq \bar{x}_{0,i}$) without any stored reference genome.
+\end{theorem}
+
+\begin{proof}
+By Eq.~(\ref{eq:wc_action}), an intact canonical pair $(b,\bar{b})$ satisfies $\chiRY(b)+\chiRY(\bar{b})=0$. A single-strand transition on either Watson or Crick preserves $\chiRY$ on the mutated base, leaving $\chiRY(w_i)+\chiRY(c_i)=0$ and $u_i$ uncorrupted. A single-strand transversion on either strand flips $\chiRY$ on exactly one base, yielding $\chiRY(w_i)+\chiRY(c_i) = \pm 2 \neq 0$, which is observable directly from $(w_i,c_i)$ without knowing $x_{0,i}$. Only simultaneous transversions on both strands restore $\chiRY(w_i)+\chiRY(c_i)=0$ with flipped $u_i$ (an unknown error). Standard bounded-distance erasure+error decoding of a code of minimum distance $d_{\min}$ succeeds uniquely whenever $2t_{\mathrm{ds}} + e_{\mathrm{ss}} \le d_{\min} - 1$ \cite{macwilliams1977}.
+\end{proof}
+
+\begin{theorem}[Reference-Free 12-Channel and 192-Context TC-NER Strand-Bias Dosimeter (Theorem~C3c)]
+\label{thm:c3c}
+Once Theorem~\ref{thm:c3a} identifies strand orientation and reconstructs the oriented Watson baseline $\hat{x}_0 = E_K(\hat{m})$ without a reference genome, comparing the oriented Watson readout against $\hat{x}_0$ resolves all 12 directional substitution channels ($b_0 \to b_1$ without collapsing Watson--Crick complements) and all 192 oriented trinucleotide contexts $b_{-1}[b_0\!>\!b_1]b_{+1}$, yielding exact reference-free transcriptional strand-repair asymmetry indices $\mathrm{SB}(\mathrm{G\!>\!T}/\mathrm{C\!>\!A}) = \log_2\frac{\#(\mathrm{G\!>\!T})+0.5}{\#(\mathrm{C\!>\!A})+0.5}$ and $\mathrm{SB}(\mathrm{C\!>\!T}/\mathrm{G\!>\!A}) = \log_2\frac{\#(\mathrm{C\!>\!T})+0.5}{\#(\mathrm{G\!>\!A})+0.5}$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Orthogonal Klein $\Vfour$ partition ($4+4+8$) of all 16 DNA duplex pairs $(w,c) \in \Sigma \times \Sigma$ in \texttt{Toric\_V4} versus standard 2-bit DNA.}
+\label{tab:duplex16}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lccc>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Duplex Pair Class & Count & $\frac{\chiRY(w)+\chiRY(c)}{2}$ & $\frac{\chiSW(w)-\chiSW(c)}{2}$ & \texttt{Toric\_V4} Duplex Action & Standard 2-Bit Duplex Action \\
+\midrule
+Canonical ($\mathrm{A\!:\!T},\mathrm{T\!:\!A},\mathrm{C\!:\!G},\mathrm{G\!:\!C}$) & $4$ & $\mathbf{0}$ & $0$ & $0$ errors, $0$ erasures & $0$ errors, $0$ erasures \\
+Wobble Ti ($\mathrm{G\!:\!T},\mathrm{T\!:\!G},\mathrm{A\!:\!C},\mathrm{C\!:\!A}$) & $4$ & $\mathbf{0}$ & $\pm 1$ & \textbf{$0$ errors, $0$ erasures} & Burns erasure in $\chiSW$ \\
+Steric Tv ($\mathrm{R\!:\!R}$ and $\mathrm{Y\!:\!Y}$ pairs) & $8$ & $\mathbf{\pm 1 \neq 0}$ & $0$ or $\pm 1$ & \textbf{Exact located erasure} & Burns erasure in $\chiRY$ ($\pm\chiSW$) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Exact CTMC 192-Channel Survival, Trinomial Duplex DP, and Self-Certifying Dosimetry}
+\label{sec:survival}
+
+From a clinical cohort of verified hg38 SNVs symmetrized across complementary strands and the empirical human coding trinucleotide distribution $p_{\mathrm{bg}}(\tau)$ across 60 canonical human RefSeq genes, define the normalized per-trinucleotide hazard weights for $\tau = b_{-1}b_0b_{+1} \in \Sigma^3$:
+\begin{align}
+    w_{\mathrm{all}}(\tau) &= \frac{\sum_{a \neq b_0} n(\tau \to a)}{N_{\mathrm{tot}}\, p_{\mathrm{bg}}(\tau)}, \qquad
+    w_{\mathrm{RY}}(\tau)  = \frac{\sum_{a \neq b_0:\;\chiRY(a)\neq \chiRY(b_0)} n(\tau \to a)}{N_{\mathrm{tot}}\, p_{\mathrm{bg}}(\tau)}, \nonumber\\
+    w_{\mathrm{SW}}(\tau)  &= \frac{\sum_{a \neq b_0:\;\chiSW(a)\neq \chiSW(b_0)} n(\tau \to a)}{N_{\mathrm{tot}}\, p_{\mathrm{bg}}(\tau)}, \label{eq:weights}
+\end{align}
+normalized so that $\sum_{\tau \in \Sigma^3} p_{\mathrm{bg}}(\tau)\, w_{\mathrm{all}}(\tau) = 1$. At background continuous-time Markov chain (CTMC) substitution dose $\mu$, site $i$ with trinucleotide context $\tau_i$ experiences a channel-$c$ substitution with exact hazard
+\begin{equation}
+    p_{c,i}(\mu) = 1 - \exp\!\bigl(-\mu\, w_c(\tau_i)\bigr).
+\end{equation}
+For single-strand / fixed double-stranded block codes ($t$ errors per block of size $n$), exact survival $P_{\mathrm{surv}}^{(c)}(\mu) = \prod_{b=1}^B \Pr(\sum_{i\in\mathcal{I}_b} E_{c,i} \le t)$ is computed via vectorized Poisson--Binomial DP (verified against scalar DP to error $1.11 \times 10^{-16}$) and bracketed by the Fr\'echet/FKG inequality $P_{\mathrm{surv}}^{(\mathrm{RY})}P_{\mathrm{surv}}^{(\mathrm{SW})} \le P(\mathcal{E}_{\mathrm{RY}}\cap\mathcal{E}_{\mathrm{SW}}) \le \min(P_{\mathrm{surv}}^{(\mathrm{RY})},P_{\mathrm{surv}}^{(\mathrm{SW})})$ \cite{fkg1971}. For duplex heteroduplex survival at per-strand hazard $p_i = 1 - \exp(-\mu_{\mathrm{ss}} w_i)$, each duplex base pair independently contributes score $0$ with probability $(1-p_i)^2$, score $1$ (located erasure) with probability $p_{e,i} = 2p_i(1-p_i)$, and score $2$ (dual-strand error) with probability $p_{t,i} = p_i^2$; exact survival $\prod_{b=1}^B \Pr(\sum_{i\in\mathcal{I}_b} S_i \le d_{\min}-1)$ is computed via an exact $O(n d_{\min})$ trinomial DP (verified against exhaustive $3^7$ enumeration to error $0.00 \times 10^{0}$).
+
+\begin{theorem}[Self-Certifying 96-Channel COSMIC and Doublet Substitution Dosimeter (Theorem~C2+)]
+\label{thm:c2plus}
+Let $x_0 = E_K(m) \in \mathcal{L}_{\mathrm{armor}}^{(2)}$ be a CRC-32-protected \texttt{Toric\_V4} sequence. For any evolved readout $x_t$ within the ECC radius (or $2t_{\mathrm{ds}} + e_{\mathrm{ss}} \le d_{\min}-1$ in duplex mode), deterministic recovery of $\hat{m}$ and $\hat{x}_0 = E_K(\hat{m})$ is cryptographically certified by CRC-32 ($<2^{-32}$ false-acceptance risk) and yields with $0.00\%$ error: (i) exact transition/transversion counts, canonical 6-class and 96-context COSMIC spectra, and mean hydrogen-bond shift $\overline{\dSW}$; and (ii) exact UV doublet base-substitution counts $\mathrm{DBS1}$ ($\mathrm{CC\!>\!TT}$ / $\mathrm{GG\!>\!AA}$) and Poisson cytosine-deamination dose $\hat{\mu}_{\mathrm{deam}} = -\ln(1 - \#(\mathrm{C\!>\!T})/N_{\mathrm{GC},0})$.
+\end{theorem}
+
+% =====================================================================
+\section{Empirical Results}
+\label{sec:results}
+% =====================================================================
+
+\subsection{Live Clinical Somatic Benchmark and Multi-Modality Setup}
+\label{sec:setup}
+
+All empirical evaluations were executed in a single clean-room run of \texttt{toric\_dna\_codec\_benchmark.py} (\texttt{v3.4.0}, \texttt{Zero-RNG}, $24/24$ proofs passed) against 60 canonical human RefSeq coding genes and 20,400 hg38-verified somatic SNVs across 16 live NCI GDC TCGA cohorts spanning six 192-channel regimes:
+\textbf{Pan-TCGA 12} ($n=18{,}000$; $\mathrm{Ti}/\mathrm{Tv}=1.53$; CpG-Ti $20.7\%$; SBS13-Tv $5.9\%$),
+\textbf{Benign/Indolent 4} ($n=2{,}400$; $\mathrm{Ti}/\mathrm{Tv}=1.88$; CpG-Ti $24.3\%$; \texttt{PCPG}, \texttt{THYM}, \texttt{THCA}, \texttt{LGG}),
+\textbf{CpG Clock 3} ($n=4{,}500$; $\mathrm{Ti}/\mathrm{Tv}=2.27$; CpG-Ti $35.4\%$; \texttt{COAD}+\texttt{GBM}+\texttt{PAAD}),
+\textbf{APOBEC4} ($n=6{,}000$; $\mathrm{Ti}/\mathrm{Tv}=1.47$; SBS13-Tv $13.9\%$; \texttt{BLCA}+\texttt{CESC}+\texttt{BRCA}+\texttt{HNSC}),
+\textbf{Melanoma UV} ($n=1{,}500$; $\mathrm{Ti}/\mathrm{Tv}=11.20$; \texttt{SKCM}), and
+\textbf{Smoking Lung} ($n=3{,}000$; $\mathrm{Ti}/\mathrm{Tv}=0.56$; \texttt{LUAD}+\texttt{LUSC}, transversion-dominated boundary).
+All 10 architectures were evaluated across two 1,167-byte payloads: English scientific prose (\texttt{Prose\_1167ch}; $N_h = 5{,}038\text{ bits}$) and a symbolic Baroque canon (\texttt{Music\_Score\_1167ch}; $N_h = 4{,}670\text{ bits}$).
+
+% ---------------------------------------------------------------------
+\subsection{Self-Dual Biological Armor Audit and Nature-versus-Engineering Comparison}
+\label{sec:armor}
+
+Table~\ref{tab:armor} summarizes structural instability motifs and normalized 192-channel hazards across engineered codecs and the 60 real human RefSeq genes (Tracks~C1, C2, and C4). Conventional baselines remain heavily exposed to endogenous mutagens: 4-clone \texttt{DNA\_CODEC} carries $107$ CpG sites ($\mathrm{O/E}=1.074$) and $153$ APOBEC3 hotspots per clone on prose ($98$ CpG and $234$ APOBEC3 on music; CpG3 hazard $1.680$), while whitened Gray/Klein 2-bit DNA with Golay $[23,12,7]$ carries $322$ CpG sites ($\mathrm{O/E}=1.046$), $294$ APOBEC3 motifs, and $107$ length-$\ge 4$ homopolymers ($21.94\text{/kb}$, $\mathrm{MaxRun}=8$).
+
+Every \texttt{Toric\_V4} variant (\texttt{Raw}, \texttt{Hamming74}, \texttt{Golay23}, and \texttt{BCH63\_24}) enforces Theorem~\ref{thm:c1d} simultaneously on both Watson and Crick strands inside a single clonal population: $\mathrm{CpG} = 0$ ($\mathrm{O/E}=0.000$, exact $J_{\mathrm{SBS1}} = 0.00$), $\mathrm{APOBEC3\ (TCW/WGA)} = 0$, $\mathrm{Hom}_3 = 0$ ($\mathrm{MaxRun} = 2$), balanced GC ($52.4\%$--$53.0\%$), and $94.5\%$--$97.4\%$ Chargaff PR2 symmetry, cutting total physical hazard to $0.707$--$0.772$ and effective $\chiRY$ logical hazard to $0.279$--$0.353$ (surpassing natural human coding genes, which retain $\mathrm{CpG\ O/E}=0.324$--$0.447$ and $14.24$--$22.85\text{ Hom}_4\text{/kb}$).
+
+\begin{table}[htbp]
+\centering
+\caption{Structural motif audit and normalized 192-channel mutational hazards (Human Exome Mean $= 1.000$) comparing engineered archives on \texttt{Prose\_1167ch} (1,167~bytes) against 60 real human RefSeq coding genes (Tracks~C1, C2, and C4).}
+\label{tab:armor}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+System / Genomic Class & Cln & TotDNA & GC\% & CpG O/E & A3\# & $\mathrm{Hom}_4$/kb & MaxR & Pan All / RY & CpG3 All / RY & A4 RY \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{Natural Human RefSeq Coding Genes (Track~C4; medians across $n=20$ genes per class)}} \\
+Human TSG ($n=20$) & --- & --- & 44.9 & 0.324 & --- & 22.85 & --- & 0.918 / 0.387 & 0.875 / 0.307 & 0.408 \\
+Human Oncogene ($n=20$) & --- & --- & 47.1 & 0.447 & --- & 19.83 & --- & 0.988 / 0.390 & 0.979 / 0.300 & 0.402 \\
+Human Essential ($n=20$) & --- & --- & 52.1 & 0.414 & --- & 14.24 & --- & 1.052 / 0.405 & 1.057 / 0.301 & 0.408 \\
+\midrule
+\multicolumn{11}{@{}l}{\textit{Engineered DNA Storage Architectures on \texttt{Prose\_1167ch} (1,167~bytes; $N_h = 5{,}038\text{ bits}$ + fair CRC-32)}} \\
+\texttt{DNA\_CODEC\_P1} (10-ary) & 4 & 6,440 & 50.2 & 1.074 & 153 & 0.00 & 3 & 1.408 / 0.413 & 1.680 / 0.279 & 0.453 \\
+\texttt{Std2bit\_Whitened\_Raw} & 1 & 2,519 & 48.0 & 1.077 & 156 & 10.72 & 6 & 1.260 / 0.376 & 1.501 / 0.262 & 0.381 \\
+\texttt{Std2bit\_Whitened\_Golay23} & 1 & 4,876 & 50.3 & 1.046 & 294 & 21.94 & 8 & 1.301 / 0.384 & 1.553 / 0.266 & 0.385 \\
+\texttt{Std2bit\_Whitened\_BCH31\_6} & 1 & 13,113 & 50.0 & 0.946 & 800 & 15.71 & 6 & 1.255 / 0.385 & 1.466 / 0.272 & 0.386 \\
+\textbf{\texttt{Toric\_V4\_Raw}} (no ECC) & \textbf{1} & \textbf{5,038} & 52.4 & \textbf{0.000} & \textbf{0} & \textbf{0.00} & \textbf{2} & \textbf{0.766 / 0.350} & \textbf{0.711 / 0.292} & \textbf{0.279} \\
+\textbf{\texttt{Toric\_V4\_Golay23}} ($t=3$) & \textbf{1} & 9,729 & 52.5 & \textbf{0.000} & \textbf{0} & \textbf{0.00} & \textbf{2} & \textbf{0.772 / 0.353} & \textbf{0.709 / 0.293} & \textbf{0.284} \\
+\textbf{\texttt{Toric\_V4\_BCH63\_24}} ($t=7$) & \textbf{1} & 13,356 & 52.6 & \textbf{0.000} & \textbf{0} & \textbf{0.00} & \textbf{2} & \textbf{0.772 / 0.353} & \textbf{0.709 / 0.293} & \textbf{0.284} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Exact CTMC Pareto Dominance (incl.\ 50/50 Interleaved Std 2-Bit and Iso-DNA BCH)}
+\label{sec:pareto}
+
+Table~\ref{tab:pareto} and Figure~\ref{fig:master}A--C report exact CTMC archive half-lives $\muhalf$ under conservative Fr\'echet/FKG lower bounds across both modalities:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Uncoded advantage with less DNA:} 1-clone \texttt{Toric\_V4\_Raw} ($5{,}038\text{ bp}$) outperforms 4-clone \texttt{DNA\_CODEC} ($6{,}440\text{ bp}$) across all 6/6 regimes ($2.63\times$ Pan-TCGA, $2.55\times$ Benign/Aging, $3.69\times$ CpG Clock, $3.37\times$ APOBEC4, $7.71\times$ UV Melanoma, $1.16\times$ Smoking Lung).
+    \item \textbf{Equal-ECC dominance over 50/50 interleaved 2-bit:} Even when \texttt{Std2bit + Golay[23,12,7]} uses optimal 50/50 $\chiRY/\chiSW$ interleaving, \texttt{Toric\_V4 + Golay[23,12,7]} wins on all 6/6 regimes ($1.71\times$ Pan-TCGA, $1.76\times$ Benign/Aging, $2.29\times$ CpG Clock, $1.88\times$ APOBEC4, $4.49\times$ UV Melanoma, and $1.05\times$ Smoking Lung; $2.77\times$--$9.44\times$ vs.\ stream-separated \texttt{Std2bit\_Golay23}).
+    \item \textbf{Iso-DNA parity dominance at $t=7$:} Comparing iso-DNA \texttt{Toric\_V4 + BCH[63,24,15]} ($13{,}356\text{ bp}$) against 50/50 interleaved \texttt{Std2bit + BCH[31,6,15]} ($13{,}113\text{ bp}$) yields conservative Fr\'echet-LB dominance on 5/6 regimes on both prose ($1.00\times$ Pan-TCGA, $1.02\times$ Benign/Aging, $1.24\times$ CpG Clock, $1.09\times$ APOBEC4, $2.34\times$ UV Melanoma) and musical notation ($1.01\times$, $1.02\times$, $1.26\times$, $1.10\times$, $2.30\times$), with the expected transversion boundary in \texttt{Smoking\_Lung} ($0.65\times$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact 192-channel CTMC archive half-life $\muhalf$ ($1 - e^{-\mu w}$) and conservative Fr\'echet/FKG lower-bound (LB) gains across 16 live TCGA cohorts (20,400 SNVs; fair CRC-32 on all ECC modes). On \texttt{Prose\_1167ch}: \texttt{Toric\_Golay} $= 9{,}729\text{ bp}$, \texttt{Std\_BCH[31,6]} $= 13{,}113\text{ bp}$, and iso-DNA \texttt{Toric\_BCH[63,24]} $= 13{,}356\text{ bp}$.}
+\label{tab:pareto}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Live TCGA Regime & Ti/Tv & TorRaw (Gn) & StdGolInt & BCH7Sep & BCH7Int & \textbf{TorGol} & \textbf{TorBCH63} & TG/GolInt & \textbf{TB63/BCH7Int} \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Payload 1: \texttt{Prose\_1167ch} (1,167~bytes; \texttt{Toric\_Golay} $9{,}729\text{ bp}$ vs.\ \texttt{Toric\_BCH63} $13{,}356\text{ bp}$ vs.\ \texttt{Std\_BCH31\_6} $13{,}113\text{ bp}$)}} \\
+Pan\_TCGA\_12 & 1.53 & $3.93\!\times\!10^{-4}$ (2.63$\times$) & $3.79\!\times\!10^{-2}$ & $6.88\!\times\!10^{-2}$ & $1.15\!\times\!10^{-1}$ & $\mathbf{6.49\!\times\!10^{-2}}$ & $\mathbf{1.15\!\times\!10^{-1}}$ & 1.71$\times$ & \textbf{1.00}$\times$ \\
+Benign\_Indolent\_4 & 1.88 & $3.86\!\times\!10^{-4}$ (2.55$\times$) & $3.65\!\times\!10^{-2}$ & $6.28\!\times\!10^{-2}$ & $1.12\!\times\!10^{-1}$ & $\mathbf{6.43\!\times\!10^{-2}}$ & $\mathbf{1.14\!\times\!10^{-1}}$ & 1.76$\times$ & \textbf{1.02}$\times$ \\
+CpG\_Clock\_3 & 2.27 & $4.71\!\times\!10^{-4}$ (3.69$\times$) & $3.50\!\times\!10^{-2}$ & $5.15\!\times\!10^{-2}$ & $1.15\!\times\!10^{-1}$ & $\mathbf{8.03\!\times\!10^{-2}}$ & $\mathbf{1.42\!\times\!10^{-1}}$ & 2.29$\times$ & \textbf{1.24}$\times$ \\
+APOBEC4 & 1.47 & $4.92\!\times\!10^{-4}$ (3.37$\times$) & $4.32\!\times\!10^{-2}$ & $8.28\!\times\!10^{-2}$ & $1.32\!\times\!10^{-1}$ & $\mathbf{8.13\!\times\!10^{-2}}$ & $\mathbf{1.44\!\times\!10^{-1}}$ & 1.88$\times$ & \textbf{1.09}$\times$ \\
+Melanoma\_UV (SKCM) & 11.20 & $1.50\!\times\!10^{-3}$ (7.71$\times$) & $5.60\!\times\!10^{-2}$ & $8.14\!\times\!10^{-2}$ & $1.89\!\times\!10^{-1}$ & $\mathbf{2.51\!\times\!10^{-1}}$ & $\mathbf{4.43\!\times\!10^{-1}}$ & 4.49$\times$ & \textbf{2.34}$\times$ \\
+Smoking\_Lung$^\dagger$ & 0.56 & $2.16\!\times\!10^{-4}$ (1.16$\times$) & $3.41\!\times\!10^{-2}$ & $8.63\!\times\!10^{-2}$ & $9.81\!\times\!10^{-2}$ & $3.58\!\times\!10^{-2}$ & $6.33\!\times\!10^{-2}$ & 1.05$\times$ & 0.65$\times$ \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Payload 2: \texttt{Music\_Score\_1167ch} (1,167~bytes; \texttt{Toric\_Golay} $9{,}016\text{ bp}$ vs.\ \texttt{Toric\_BCH63} $12{,}348\text{ bp}$ vs.\ \texttt{Std\_BCH31\_6} $12{,}152\text{ bp}$)}} \\
+Pan\_TCGA\_12 & 1.53 & $4.18\!\times\!10^{-4}$ (2.73$\times$) & $4.10\!\times\!10^{-2}$ & $6.85\!\times\!10^{-2}$ & $1.15\!\times\!10^{-1}$ & $\mathbf{6.59\!\times\!10^{-2}}$ & $\mathbf{1.16\!\times\!10^{-1}}$ & 1.61$\times$ & \textbf{1.01}$\times$ \\
+Benign\_Indolent\_4 & 1.88 & $4.15\!\times\!10^{-4}$ (2.55$\times$) & $4.03\!\times\!10^{-2}$ & $6.29\!\times\!10^{-2}$ & $1.12\!\times\!10^{-1}$ & $\mathbf{6.54\!\times\!10^{-2}}$ & $\mathbf{1.14\!\times\!10^{-1}}$ & 1.62$\times$ & \textbf{1.02}$\times$ \\
+CpG\_Clock\_3 & 2.27 & $5.04\!\times\!10^{-4}$ (3.66$\times$) & $3.87\!\times\!10^{-2}$ & $5.08\!\times\!10^{-2}$ & $1.15\!\times\!10^{-1}$ & $\mathbf{8.19\!\times\!10^{-2}}$ & $\mathbf{1.44\!\times\!10^{-1}}$ & 2.12$\times$ & \textbf{1.26}$\times$ \\
+APOBEC4 & 1.47 & $5.16\!\times\!10^{-4}$ (3.55$\times$) & $4.62\!\times\!10^{-2}$ & $8.19\!\times\!10^{-2}$ & $1.32\!\times\!10^{-1}$ & $\mathbf{8.25\!\times\!10^{-2}}$ & $\mathbf{1.45\!\times\!10^{-1}}$ & 1.79$\times$ & \textbf{1.10}$\times$ \\
+Melanoma\_UV (SKCM) & 11.20 & $1.61\!\times\!10^{-3}$ (8.84$\times$) & $5.44\!\times\!10^{-2}$ & $8.13\!\times\!10^{-2}$ & $1.95\!\times\!10^{-1}$ & $\mathbf{2.59\!\times\!10^{-1}}$ & $\mathbf{4.48\!\times\!10^{-1}}$ & 4.77$\times$ & \textbf{2.30}$\times$ \\
+Smoking\_Lung$^\dagger$ & 0.56 & $2.30\!\times\!10^{-4}$ (1.23$\times$) & $3.65\!\times\!10^{-2}$ & $8.72\!\times\!10^{-2}$ & $9.92\!\times\!10^{-2}$ & $3.62\!\times\!10^{-2}$ & $6.37\!\times\!10^{-2}$ & 0.99$\times$ & 0.64$\times$ \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\noindent\raggedright\scriptsize $^\dagger$Transversion-dominated boundary ($\mathrm{Ti}/\mathrm{Tv}=0.56$). \texttt{StdGolInt}, \texttt{BCH7Sep}, and \texttt{BCH7Int} report conservative Fr\'echet upper bounds on $\muhalf$.
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig_C1_toric_codec_v3_4_0_pareto_dosimeter.png}
+    \caption{\textbf{Master verification of the Self-Clocking Toric $\Vfour$ DNA Archive (\texttt{v3.4.0}, Zero-RNG).}
+    \textbf{A.}~Exact 192-channel CTMC survival curves $P(\text{100\% decode})$ versus background human exome dose $\mu$ on CpG-Clock ($4{,}500$ live TCGA SNVs), comparing \texttt{Toric\_V4 + Golay[23,12,7]} ($9{,}729\text{ bp}$) and iso-DNA \texttt{Toric\_V4 + BCH[63,24,15]} ($13{,}356\text{ bp}$) against both stream-separated and 50/50 interleaved \texttt{Std2bit + BCH[31,6,15]} ($13{,}113\text{ bp}$).
+    \textbf{B.}~Global rate--lifetime Pareto frontier showing strict high-durability dominance of the \texttt{Toric\_V4} family over 50/50 interleaved $t=7$ BCH.
+    \textbf{C.}~Conservative Fr\'echet-LB half-life gains across all six real TCGA regimes.
+    \textbf{D.}~Live Theorem~\ref{thm:c2plus} self-certifying COSMIC and DBS ($\mathrm{CC\!>\!TT}$) dosimeter across five directional stress regimes.}
+    \label{fig:master}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Duplex Mirror Steric-Erasure Doubling and Strand-Resolved TC-NER (Track~C6)}
+\label{sec:duplex_results}
+
+Table~\ref{tab:duplex} and Figure~\ref{fig:duplex} verify Theorems~\ref{thm:c3a}--\ref{thm:c3c} both analytically (via exact trinomial DP for single-strand heteroduplex lesion dose $\muhalf^{\mathrm{ss}}$ across all 6 TCGA regimes) and in live black-box decoding tests on \texttt{Toric\_V4\_Golay23} ($L=9{,}729\text{ bp}$):
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+    \item \textbf{Zero-DNA-cost duplex self-amplification:} Switching \texttt{Toric\_V4\_Golay23} from single-strand ($t \le 3$) to duplex erasure-assisted decoding ($2t+e \le 6$) increases $\muhalf^{\mathrm{ss}}$ by $1.64\times$--$1.68\times$ across all 6 regimes without adding a single base pair of DNA.
+    \item \textbf{6/6 regime victory in duplex mode:} Because wobble transitions ($\mathrm{G\!:\!T}$, $\mathrm{A\!:\!C}$) cause zero errors and zero erasures in \texttt{Toric\_V4} but burn erasures in $\chiSW$ of \texttt{Std2bit}, duplex \texttt{Toric\_V4\_Golay23} outperforms 50/50 interleaved duplex \texttt{Std2bit\_Golay23} across \emph{all 6/6} regimes ($1.92\times$ Pan-TCGA, $2.00\times$ Benign/Aging, $2.65\times$ CpG Clock, $2.08\times$ APOBEC4, $5.44\times$ UV Melanoma, and $1.15\times$ Smoking Lung), while duplex \texttt{Toric\_V4\_BCH63\_24} ($2t+e \le 14$) beats duplex interleaved $\mathrm{BCH}[31,6,15]$ by $1.02\times$--$2.55\times$ on 5/6 regimes.
+    \item \textbf{Live 6-transversion block survival, primer-free Crick flip, and TC-NER strand bias:} In \texttt{Het\_6Tv\_Block0}, injecting 6 single-strand transversions into Block~0 ($4$ on Watson, $2$ on Crick) plus $2{,}329$ wobble transitions ($24\%$) causes single-strand Golay decoding to fail as predicted, whereas duplex \texttt{Toric\_V4} recovers $100\%$ of the prose and $x_0$ while attributing $1{,}169$ lesions to Watson and $1{,}166$ to Crick. Passing Crick-first swapped strands (\texttt{Crick\_First Swapped ABE}) triggers automatic primer-free polarity reversal and exact attribution of all $809$ lesions to Crick; and \texttt{TC\_NER\_Bias} recovers the exact oriented smoking strand bias $\mathrm{SB}(\mathrm{G\!>\!T}/\mathrm{C\!>\!A}) = +2.59$ ($81$ $\mathrm{G\!>\!T}$ vs.\ $13$ $\mathrm{C\!>\!A}$) without a reference genome.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Track~C6 verification of Theorems~\ref{thm:c3a}--\ref{thm:c3c}. \textbf{Top:} Exact CTMC duplex single-strand lesion half-lives $\muhalf^{\mathrm{ss}}$ ($2t+e \le 6$ for Golay $[23,12,7]$; $2t+e \le 14$ for $\mathrm{BCH}[63,24,15]$). \textbf{Bottom:} Live reference-free heteroduplex and TC-NER black-box experiments on \texttt{Toric\_V4\_Golay23} ($9{,}729\text{ bp}$).}
+\label{tab:duplex}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\multicolumn{9}{@{}l}{\textit{Part A: Exact Analytical Duplex Single-Strand Lesion Half-Life $\muhalf^{\mathrm{ss}}$ Across 6 Live TCGA Regimes}} \\
+Live TCGA Regime & TorGol SS & \textbf{TorGol Dup} & SelfGain & StdGolIntD & StdB7IntD & \textbf{TorB63Dup} & \textbf{TGd/SGd} & \textbf{TB63d/B7d} \\
+\midrule
+Pan\_TCGA\_12 & $6.49\!\times\!10^{-2}$ & $\mathbf{1.08\!\times\!10^{-1}}$ & 1.67$\times$ & $5.63\!\times\!10^{-2}$ & $1.53\!\times\!10^{-1}$ & $\mathbf{1.57\!\times\!10^{-1}}$ & \textbf{1.92}$\times$ & \textbf{1.02}$\times$ \\
+Benign\_Indolent\_4 & $6.43\!\times\!10^{-2}$ & $\mathbf{1.08\!\times\!10^{-1}}$ & 1.68$\times$ & $5.39\!\times\!10^{-2}$ & $1.48\!\times\!10^{-1}$ & $\mathbf{1.55\!\times\!10^{-1}}$ & \textbf{2.00}$\times$ & \textbf{1.05}$\times$ \\
+CpG\_Clock\_3 & $8.03\!\times\!10^{-2}$ & $\mathbf{1.32\!\times\!10^{-1}}$ & 1.65$\times$ & $5.00\!\times\!10^{-2}$ & $1.50\!\times\!10^{-1}$ & $\mathbf{1.93\!\times\!10^{-1}}$ & \textbf{2.65}$\times$ & \textbf{1.29}$\times$ \\
+APOBEC4 & $8.13\!\times\!10^{-2}$ & $\mathbf{1.34\!\times\!10^{-1}}$ & 1.64$\times$ & $6.42\!\times\!10^{-2}$ & $1.76\!\times\!10^{-1}$ & $\mathbf{1.95\!\times\!10^{-1}}$ & \textbf{2.08}$\times$ & \textbf{1.11}$\times$ \\
+Melanoma\_UV (SKCM) & $2.51\!\times\!10^{-1}$ & $\mathbf{4.19\!\times\!10^{-1}}$ & 1.67$\times$ & $7.70\!\times\!10^{-2}$ & $2.37\!\times\!10^{-1}$ & $\mathbf{6.04\!\times\!10^{-1}}$ & \textbf{5.44}$\times$ & \textbf{2.55}$\times$ \\
+Smoking\_Lung & $3.58\!\times\!10^{-2}$ & $\mathbf{5.97\!\times\!10^{-2}}$ & 1.67$\times$ & $5.18\!\times\!10^{-2}$ & $1.33\!\times\!10^{-1}$ & $8.65\!\times\!10^{-2}$ & \textbf{1.15}$\times$ & 0.65$\times$ \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Part B: Live Duplex Mirror \& Strand-Resolved TC-NER Black-Box Verification (\texttt{Toric\_V4\_Golay23})}} \\
+Duplex Stress Scenario & \multicolumn{2}{l}{Auto-Detected Polarity} & Wobble & Erasures & ssWatson & ssCrick & dsFixed & SB($\mathrm{G\!>\!T/C\!>\!A}$) / Out \\
+\midrule
+\texttt{Het\_6Tv\_Block0 + 24\% Wobble} & \multicolumn{2}{l}{\texttt{Watson\_First} (SS-Golay failed)} & 2,329 & 6 & 1,169 & 1,166 & 0 & $-0.74$ / \textbf{100\% OK} \\
+\texttt{Watson\_Only C>T Deamination} & \multicolumn{2}{l}{\texttt{Watson\_First}} & 655 & 0 & 655 & 0 & 0 & $+0.00$ / \textbf{100\% OK} \\
+\texttt{Crick\_First Swapped ABE} & \multicolumn{2}{l}{\texttt{Crick\_First (Auto-Flipped)}} & 663 & 146 & 0 & 809 & 0 & $+0.00$ / \textbf{100\% OK} \\
+\texttt{TC\_NER\_Bias (G>T vs C>A)} & \multicolumn{2}{l}{\texttt{Watson\_First}} & 0 & 0 & 0 & 0 & 437 & $\mathbf{+2.59}$ / \textbf{100\% OK} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{fig_C2_toric_codec_v3_4_0_duplex_mirror.png}
+    \caption{\textbf{Theorems~\ref{thm:c3a}--\ref{thm:c3c}: Watson--Crick mirror duplex steric-erasure doubling ($2t+e \le d_{\min}-1$) and reference-free strand-resolved dosimetry (\texttt{v3.4.0}).}
+    \textbf{A.}~Exact CTMC duplex single-strand lesion half-life gains ($\muhalf^{\mathrm{ss}}$) across all six TCGA regimes, showing $1.64\times$--$1.68\times$ zero-DNA-cost self-amplification of \texttt{Toric\_V4\_Golay23} and $6/6$ regime dominance ($1.15\times$--$5.44\times$) over 50/50 interleaved duplex \texttt{Std2bit\_Golay23}.
+    \textbf{B.}~Live reference-free resolution of Watson-specific, Crick-specific, and double-stranded fixed lesions, primer-free Crick auto-flipping, 6-transversion block survival, and transcriptional strand asymmetry $\mathrm{SB}(\mathrm{G\!>\!T}/\mathrm{C\!>\!A}) = +2.59$.}
+    \label{fig:duplex}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Live Verification of Self-Certifying 96-Channel COSMIC \& DBS Dosimetry (Track~C5)}
+\label{sec:dosimeter}
+
+Table~\ref{tab:dosimeter} and Figure~\ref{fig:master}D verify Theorem~\ref{thm:c2plus} on \texttt{Toric\_V4\_Golay23} ($L=9{,}729\text{ bp}$) across five deterministic stress regimes. In every regime---including $16.37\%$ UV transitions $+ 0.50\%$ transversions and a $49.99\%$ transition storm affecting $4{,}864$ of $9{,}729$ bases---embedded CRC-32 passed and the decoder recovered \textbf{100.00\%} of the plaintext and $t=0$ sequence $x_0$ with $0.00\%$ dose error, extracting top 96-channel COSMIC contexts (\texttt{G[C>T]T}, \texttt{G[C>A]T}, \texttt{C[T>C]A}), UV doublet counts ($\mathrm{CC\!>\!TT} = 86$ and $113$), and exact Poisson cytosine-deamination doses $\hat{\mu}_{\mathrm{deam}}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Live Theorem~\ref{thm:c2plus} verification of the self-certifying 96-channel COSMIC, DBS ($\mathrm{CC\!>\!TT}$), and Poisson dosimeter on \texttt{Toric\_V4\_Golay23} ($L=9{,}729\text{ bp}$; Track~C5).}
+\label{tab:dosimeter}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrclrr@{}}
+\toprule
+Biological Stress Scenario & Ti\% (Meas) & Tv\% (Meas) & Ti/Tv & Mean $\overline{\dSW}$ & Top 6 / Top 96 Context & $\mathrm{CC\!>\!TT}$ & $\hat{\mu}_{\mathrm{deam}}$ & CRC-32 + $x_0$ \\
+\midrule
+Aging Deamination ($\mathrm{C\!:\!G\!>\!T\!:\!A}$) & 5.38\% & 0.31\% & 17.4 & $-0.949$ & $\mathrm{C\!>\!T}$ / \texttt{G[C>T]T} (132) & 0 & 0.108 & 100\% OK \\
+UV Photodamage (Heavy $\mathrm{C\!>\!T}$) & 16.37\% & 0.50\% & 32.5 & $-0.973$ & $\mathrm{C\!>\!T}$ / \texttt{G[C>T]T} (353) & 86 & 0.374 & 100\% OK \\
+Oxidative ROS ($\mathrm{G\!:\!C\!>\!T\!:\!A}$) & 0.87\% & 1.35\% & 0.6 & $-1.000$ & $\mathrm{C\!>\!A}$ / \texttt{G[C>A]T} (33) & 0 & 0.017 & 100\% OK \\
+ABE Re-Zipping ($\mathrm{A\!:\!T\!>\!G\!:\!C}$) & 14.49\% & 0.31\% & 47.0 & $\mathbf{+0.978}$ & $\mathrm{T\!>\!C}$ / \texttt{C[T>C]A} (306) & 0 & 0.000 & 100\% OK \\
+Transition Storm ($50\%$ Ti) & 49.99\% & 0.00\% & $\infty$ & $-0.028$ & $\mathrm{C\!>\!T}$ / \texttt{G[C>T]T} (564) & 113 & 0.672 & 100\% OK \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =====================================================================
+\section{Discussion and Explicit Physical Boundaries}
+\label{sec:discussion}
+% =====================================================================
+
+\subsection{Channel Alignment, Duplex Symmetry, and Cellular Black-Box Recorders}
+\label{sec:why}
+
+Conventional DNA storage architectures \cite{church2012,goldman2013,erlich2017,organick2018} and recent multi-clone mammalian cellular codecs \cite{kang2026} treat purine/pyrimidine and strong/weak hydrogen-bond coordinates symmetrically, forcing error-correction codes to absorb somatic transitions that occur $1.5\times$--$11.2\times$ more frequently than transversions in physiological human tissues. By aligning logical data with the transition-invariant steric fiber $\chiRY$ (Theorem~\ref{thm:c0}) and compiling the orthogonal $\chiSW$ fiber into the mirror-self-dual armor language $\mathcal{L}_{\mathrm{armor}}^{(2)}$ (Theorem~\ref{thm:c1d}), \texttt{Toric\_V4} eliminates $\mathrm{CpG}$, $\mathrm{APOBEC3}$, and $\mathrm{Hom}_3$ hotspots on both strands inside a single clonal population.
+
+Integrating a single-clone \texttt{Toric\_V4} cassette into a transcribed genomic safe harbor (such as \texttt{AAVS1} in intron~1 of \emph{PPP1R12C}) provides cell therapy and biomanufacturing pipelines (CAR-T, iPSCs, organoids) with an immutable chain-of-custody barcode and a reference-free molecular black-box recorder (Theorems~\ref{thm:c2plus} and \ref{thm:c3a}--\ref{thm:c3c}). When sequenced via modern duplex single-molecule reads (e.g., Oxford Nanopore Duplex or PacBio HiFi CCS), steric transversion mismatches double the effective ECC radius ($2t+e \le d_{\min}-1$) at zero extra DNA while resolving strand-specific heteroduplex lesions and transcriptional TC-NER strand bias without a matched wild-type reference.
+
+% ---------------------------------------------------------------------
+\subsection{Honest Scope and Four-Point Anti-Overclaim Firewall}
+\label{sec:firewall}
+
+To keep all claims strictly commensurate with proved mathematics and empirical data, we state four physical and operational boundaries:
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+    \item \textbf{Transversion-dominated boundary (\texttt{Smoking\_Lung}, $\mathrm{Ti}/\mathrm{Tv}=0.56$).} While \texttt{Toric\_V4\_Golay23} beats 50/50 interleaved \texttt{Std2bit\_Golay23} at equal ECC in both double-stranded ($1.05\times$) and duplex ($1.15\times$) modes, higher-rate $t=7$ $\mathrm{BCH}[31,6,15]$ overtakes iso-DNA \texttt{Toric\_V4\_BCH63\_24} ($0.65\times$) when transversions dominate. Thus \texttt{Toric\_V4} is optimal whenever somatic mutagenesis is transition-enriched ($\mathrm{Ti}/\mathrm{Tv} \gtrsim 1.0$), whereas extreme transversion regimes favor higher-rate 2-bit codes.
+    \item \textbf{Indels and structural rearrangements.} Bounded-distance Golay and BCH codes correct point substitutions, not insertions or deletions. Although $\mathrm{MaxRun}=2$ suppresses polymerase-slippage indels, wet-lab deployments using indel-prone synthesis or long-read sequencing should pair \texttt{Toric\_V4} with periodic synchronization watermarks or an outer erasure code \cite{erlich2017,organick2018}.
+    \item \textbf{Cryptographic key custody.} SHA-256 CTR coset whitening eliminates 4-clone drift and guarantees zero error propagation, substituting standard off-line 256-bit symmetric key custody for off-line masking-cell populations \cite{kang2026}.
+    \item \textbf{Computational versus wet-lab scope.} All survival curves and half-lives reported here are exact, Zero-RNG analytical evaluations over live empirical 192-channel NCI GDC TCGA mutation tensors. Direct \textit{in vivo} CRISPR integration into human \texttt{AAVS1} loci, longitudinal passaging, and duplex sequencing under controlled UV, oxidative stress, or base-editor stress remain essential experimental next steps.
+\end{enumerate}
+
+% =====================================================================
+\section{Methods and Clean-Room Provenance}
+\label{sec:methods}
+% =====================================================================
+
+The self-bootstrapping engine (\texttt{toric\_dna\_codec\_benchmark.py} \texttt{v3.4.0}, \texttt{Zero-RNG}) executes 24/24 formal algebraic, mirror, and duplex proofs in Track~C0; caches 60 canonical human RefSeq CDS genes and 20,400 hg38-verified SNVs across 16 live NCI GDC TCGA cohorts; evaluates exact CTMC survival across a 41-point log-spaced dose grid $\mu \in [10^{-5}, 10^{-0.5}]$ via 58-step bisection; and seals all outputs with cryptographic SHA-256 digests in \texttt{toric\_codec\_verification\_receipt.json} (Table~\ref{tab:provenance}).
+
+\begin{table}[htbp]
+\centering
+\caption{Clean-room cryptographic provenance ledger (\texttt{toric\_codec\_verification\_receipt.json}, \texttt{v3.4.0}; UTC run \texttt{2026-12-03T09:37:50Z}--\texttt{09:38:45Z}, cached runtime $55.0\text{ s}$, 24/24 proofs passed). All 16 individual TCGA cohort cache SHA-256 digests are sealed in the receipt.}
+\label{tab:provenance}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Artifact & Role / Scope & SHA-256 Prefix \\
+\midrule
+\texttt{toric\_dna\_codec\_benchmark.py} & Main v3.4.0 Mirror Duplex engine (24/24 proofs, Tracks~C0--C6) & \texttt{b25b11ba3be14c63} \\
+\texttt{hiv\_torus\_engine.py} & Verified Klein $\Vfour$ \& degree-6 operator core & \texttt{d9123b945a47d095} \\
+\texttt{onco\_torus\_probe.py} & Verified RefSeq 60-gene \& NCI GDC TCGA client & \texttt{c3cc9268f8f5b5e1} \\
+\texttt{toric\_codec\_v3\_4\_0\_results.json} & Complete numerical results (2 modalities, 6 regimes, Duplex) & \texttt{fff58cd3af01f6e9} \\
+\texttt{TORIC\_CODEC\_v3\_4\_0\_REPORT.md} & Auto-generated audit report \& firewall & \texttt{d6e73ed32155ede8} \\
+\texttt{fig\_C1\_toric\_codec\_v3\_4\_0\_pareto\_dosimeter.png} & Publication 300-DPI 4-panel figure (Figure~\ref{fig:master}) & \texttt{b0fe98927ca9619f} \\
+\texttt{fig\_C2\_toric\_codec\_v3\_4\_0\_duplex\_mirror.png} & Publication 300-DPI 2-panel Duplex figure (Figure~\ref{fig:duplex}) & \texttt{c3dd7a5a6ec1fc94} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Data and Code Availability}
+All source code, exact Zero-RNG verification suites, clean-room logs, cryptographic receipts, and publication figures are openly available under the MIT License at \url{https://github.com/Dr-Logvinovich}. All primary genomic data were retrieved directly from public NCBI RefSeq, NCI GDC TCGA, and Ensembl hg38 endpoints.
+
+\subsection*{Competing Interests}
+The authors declare no competing financial or non-financial interests.
+
+% =====================================================================
+\begin{thebibliography}{15}
+% =====================================================================
+
+\bibitem{church2012}
+G.~M. Church, Y.~Gao, and S.~Kosuri,
+``Next-generation digital information storage in DNA,''
+\emph{Science}, vol.~337, no.~6102, p.~1628, 2012.
+
+\bibitem{goldman2013}
+N.~Goldman, P.~Bertone, S.~Chen, C.~Dessimoz, E.~M. LeProust, B.~Sipos, and E.~Birney,
+``Towards practical, high-capacity, low-maintenance information storage in synthesized DNA,''
+\emph{Nature}, vol.~494, no.~7435, pp.~77--80, 2013.
+
+\bibitem{erlich2017}
+Y.~Erlich and D.~Zielinski,
+``DNA Fountain enables a robust and efficient storage architecture,''
+\emph{Science}, vol.~355, no.~6328, pp.~950--954, 2017.
+
+\bibitem{organick2018}
+L.~Organick, S.~D. Ang, Y.-J. Chen, R.~Lopez, S.~Yekhanin, K.~Makarychev, M.~Z. Racz, G.~Kamath, P.~Gopalan, B.~Nguyen, C.~N. Takahashi, S.~Newman, H.-Y. Parker, C.~Rashtchian, K.~Stewart, G.~Gupta, R.~Carlson, J.~Mulligan, D.~Carmean, G.~Seelig, L.~Ceze, and K.~Strauss,
+``Random access in large-scale DNA data storage,''
+\emph{Nature Biotechnology}, vol.~36, no.~3, pp.~242--248, 2018.
+
+\bibitem{shipman2017}
+S.~L. Shipman, J.~Nivala, J.~D. Macklis, and G.~M. Church,
+``CRISPR--Cas encoding of a digital movie into the genomes of a population of living bacteria,''
+\emph{Nature}, vol.~547, no.~7663, pp.~345--349, 2017.
+
+\bibitem{hao2020}
+M.~Hao, H.~Qiao, Y.~Gao, Z.~Wang, X.~Qiao, X.~Chen, and H.~Qi,
+``A mixed culture of bacterial cells enables an economic DNA storage on a large scale,''
+\emph{Communications Biology}, vol.~3, p.~416, 2020.
+
+\bibitem{kang2026}
+T.~Kang, Z.~Zhou, Y.~Makris, and L.~Bleris,
+``DNA CODEC: compressed obfuscated DNA encoding in cells for secure in vivo data storage,''
+\emph{Nature Communications}, 2026, doi:10.1038/s41467-026-78917-8.
+
+\bibitem{alexandrov2020}
+L.~B. Alexandrov, J.~Kim, N.~J. Haradhvala, M.~N. Huang, A.~W.~T. Ng, Y.~Wu, A.~Boot, K.~R. Covington, D.~A. Gordenin, E.~N. Bergstrom, S.~M.~A. Islam, N.~Lopez-Bigas, L.~J. Klimczak, J.~R. McPherson, S.~Morganella, R.~Sabarinathan, D.~A. Wheeler, V.~Mustonen, G.~Getz, S.~G. Rozen, and M.~R. Stratton,
+``The repertoire of mutational signatures in human cancer,''
+\emph{Nature}, vol.~578, no.~7793, pp.~94--101, 2020.
+
+\bibitem{shannon1948}
+C.~E. Shannon,
+``A mathematical theory of communication,''
+\emph{Bell System Technical Journal}, vol.~27, no.~3, pp.~379--423, 1948.
+
+\bibitem{golay1949}
+M.~J.~E. Golay,
+``Notes on digital coding,''
+\emph{Proceedings of the IRE}, vol.~37, p.~657, 1949.
+
+\bibitem{viterbi1967}
+A.~J. Viterbi,
+``Error bounds for convolutional codes and an asymptotically optimum decoding algorithm,''
+\emph{IEEE Transactions on Information Theory}, vol.~13, no.~2, pp.~260--269, 1967.
+
+\bibitem{fkg1971}
+C.~M. Fortuin, P.~W. Kasteleyn, and J.~Ginibre,
+``Correlation inequalities on some partially ordered sets,''
+\emph{Communications in Mathematical Physics}, vol.~22, no.~2, pp.~89--103, 1971.
+
+\bibitem{macwilliams1977}
+F.~J. MacWilliams and N.~J.~A. Sloane,
+\emph{The Theory of Error-Correcting Codes}.
+Amsterdam: North-Holland, 1977.
+
+\end{thebibliography}
+
+\end{document}
